@@ -349,8 +349,8 @@
           <p class="fineprint">Sources: SPMCIL award pages (SPP Hyderabad, IGM Mumbai), indiatendersregister.com, biharinfratales.com. * from search listings, to be verified on GeM.</p>
 
           <div class="x-sub">
-            <h3>AI analyst</h3><span class="chip chip--solid x-pulse">Live · multi-LLM</span>
-            <p>Real answers from free LLMs, grounded in our bid data. If one model runs out of quota or fails, the next one in priority takes over automatically.</p>
+            <h3>AI analyst</h3><span class="chip chip--solid x-pulse">Live</span>
+            <p>Ask anything about our tenders. Answers are grounded in our own bid data.</p>
           </div>
           <div class="x-panel">
             <div class="x-qa" id="qa">
@@ -367,10 +367,11 @@
               <button class="btn" type="button" data-q="Where do we lose L1?">Where do we lose L1?</button>
               <button class="btn" type="button" data-q="Which tender should we bid first?">Which tender should we bid first?</button>
             </div>
-            <p class="fineprint" id="qa-src" aria-live="polite"></p>
-            <ol class="x-log" id="ai-log" aria-label="Routing log"></ol>
+            <p class="fineprint" id="qa-src" aria-live="polite" hidden></p>
+            <ol class="x-log" id="ai-log" aria-label="Routing log" hidden></ol>
           </div>
 
+          <div id="ai-admin" hidden>
           <div class="x-sub">
             <h3>AI engine: priority failover</h3><span class="chip">Free LLMs</span>
             <p>Each question goes to the highest-priority model that is ready. On quota exhausted (429), bad key, timeout or server error, that model cools down and the next one answers. If every model is down, the offline knowledge base still replies. Keys are saved only in this browser and sent straight to each provider.</p>
@@ -388,6 +389,7 @@
             <button class="btn" type="button" id="ai-clear">Clear saved keys</button>
           </div>
           <p class="fineprint">Free keys: Gemini (aistudio.google.com/apikey), Groq (console.groq.com/keys), Cerebras (cloud.cerebras.ai), OpenRouter (openrouter.ai/keys), Mistral (console.mistral.ai), Hugging Face (huggingface.co/settings/tokens). Ollama runs on your own PC: start it with OLLAMA_ORIGINS=* ollama serve.</p>
+          </div>
 
         </section>
 
@@ -429,41 +431,16 @@
 
         <section class="section" id="plan" data-nav="Plan">
           <div class="head">
-            <p class="head__eyebrow">06 · Tech stack and 30-60-90 plan</p>
-            <h2>Built on our own data with free AI tools, live in 90 days.</h2>
+            <p class="head__eyebrow">06 · How it works and 30-60-90 plan</p>
+            <h2>Built on our own data, live in 90 days.</h2>
           </div>
           <div class="cards">
-            <div><h3>Read</h3><p>A free LLM (Gemini free tier, or Llama / Qwen running locally on Ollama) reads tender PDFs and ATC.</p></div>
-            <div><h3>Find</h3><p>Open-source scrapers (Scrapy, Playwright) for GeM, CPPP and state portals.</p></div>
-            <div><h3>Price</h3><p>XGBoost / LightGBM price model trained on L1 history, both open source.</p></div>
-            <div><h3>Remember</h3><p>ChromaDB vector store of past bids, plus a Streamlit dashboard.</p></div>
+            <div><h3>Read</h3><p>AI reads every tender PDF and ATC, and pulls eligibility and spec clauses.</p></div>
+            <div><h3>Find</h3><p>Daily sweep of GeM, CPPP and state portals for matching tenders.</p></div>
+            <div><h3>Price</h3><p>Price model trained on our own L1 history predicts the price to win.</p></div>
+            <div><h3>Remember</h3><p>Searchable memory of past bids, specs and outcomes, on one dashboard.</p></div>
             <div><h3>Compliance</h3><p>Pricing from our own data only, no bid-sharing with anyone, so it stays CCI compliant.</p></div>
           </div>
-          <div class="x-sub"><h3>Free LLM and AI tools we'd use</h3><p>Open-source or free-tier tools only, so the pilot needs no software licence spend.</p></div>
-          <div class="table-wrap x-rows" id="free-tools">
-            <table>
-              <caption>Free AI toolkit for Tender Autopilot</caption>
-              <thead>
-                <tr><th scope="col">Job</th><th scope="col">Free tool</th><th scope="col">Cost</th><th scope="col">What it does for us</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Read tenders</th><td>Google Gemini (AI Studio API)</td><td>Free tier</td><td>Summarises bid PDFs, pulls eligibility and ATC clauses</td></tr>
-                <tr><th scope="row">Private LLM</th><td>Ollama + Llama 3 / Qwen / Mistral</td><td>Free, open source</td><td>Runs on our own PC, so bid data never leaves the office</td></tr>
-                <tr><th scope="row">Fast inference</th><td>Groq (Llama models)</td><td>Free tier</td><td>Quick answers for the AI analyst chat</td></tr>
-                <tr><th scope="row">PDF and scans</th><td>PyMuPDF + Tesseract OCR</td><td>Free, open source</td><td>Extracts text from tender PDFs and scanned corrigenda</td></tr>
-                <tr><th scope="row">Find tenders</th><td>Scrapy / Playwright</td><td>Free, open source</td><td>Daily scrape of GeM, CPPP and state portals</td></tr>
-                <tr><th scope="row">Price model</th><td>XGBoost / LightGBM + scikit-learn</td><td>Free, open source</td><td>Predicts L1 price and win chance from our history</td></tr>
-                <tr><th scope="row">Embeddings</th><td>sentence-transformers (BGE / MiniLM)</td><td>Free, open source</td><td>Matches new tenders to our past bids and specs</td></tr>
-                <tr><th scope="row">Memory</th><td>ChromaDB</td><td>Free, open source</td><td>Searchable store of past bids, specs and outcomes</td></tr>
-                <tr><th scope="row">LLM router</th><td>Gemini → Groq → Cerebras → OpenRouter → Mistral → Hugging Face → Ollama</td><td>Free tiers</td><td>Priority failover: when one model's quota runs out, the next answers</td></tr>
-                <tr><th scope="row">Orchestration</th><td>LangChain / LlamaIndex, n8n</td><td>Free, open source</td><td>Chains read, check, price and alert steps</td></tr>
-                <tr><th scope="row">Dashboard</th><td>Streamlit</td><td>Free, open source</td><td>One screen for radar, bid packs and win rate</td></tr>
-                <tr><th scope="row">Analyst chat</th><td>Open WebUI</td><td>Free, open source</td><td>ChatGPT-style "ask why" on our own bid data</td></tr>
-                <tr><th scope="row">Alerts</th><td>Gmail SMTP, Telegram bot</td><td>Free</td><td>7, 3 and 1-day close-date reminders</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fineprint">Free tiers have usage limits; the local Ollama setup keeps sensitive bid data on our own machine.</p>
 
           <ol class="timeline x-planline" id="plan-line">
             <li class="is-current">
@@ -731,6 +708,7 @@
           { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
           { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripherals Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
         ];
+        if (/[?&#]admin\b/.test(location.href)) { var ad = document.getElementById("ai-admin"); if (ad) ad.hidden = false; document.getElementById("qa-src").hidden = false; document.getElementById("ai-log").hidden = false; }
         var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
         function logLine(cls, txt) { var li = document.createElement("li"); li.className = "x-log__" + cls; li.textContent = txt; aiLog.appendChild(li); }
         function ask(q) {
@@ -738,7 +716,7 @@
           asked = true; busy = true;
           document.getElementById("qa-q").textContent = q;
           stopType(); qaA.textContent = "Thinking…"; qaSrc.textContent = ""; aiLog.innerHTML = "";
-          if (!window.YuraAI) { busy = false; typeOut("AI engine failed to load."); return; }
+          if (!window.YuraAI) { busy = false; typeOut("The analyst is unavailable right now."); return; }
           window.YuraAI.ask(q, function (ev) {
             if (ev.type === "skip") logLine("skip", "Skipped " + ev.provider + " (" + ev.detail + ")");
             if (ev.type === "try") logLine("try", "Trying " + ev.provider + " · " + ev.detail + "…");
