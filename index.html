@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YURAPC Tender Autopilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <link rel="stylesheet" href="charts.css" />
+    <style>
+      .x-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+      .x-sub h3 { font: var(--type-heading); }
+      .x-sub p { width: 100%; font: var(--type-small); color: var(--text-secondary); }
+      .x-panel { display: grid; gap: 16px; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-control { display: grid; gap: 8px; }
+      .x-control label { font: var(--type-label); color: var(--text-secondary); }
+      .x-control output { font: var(--type-heading); color: var(--text-primary); }
+      .x-range { width: 100%; min-height: var(--tap); accent-color: var(--fill-primary); }
+      .x-ask { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-input {
+        flex: 1 1 260px; min-height: var(--tap); padding: 8px 14px;
+        border: 1px solid var(--stroke-primary); border-radius: var(--r-s);
+        background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body);
+      }
+      .x-ask .btn { min-height: var(--tap); cursor: pointer; font: var(--type-tag); }
+      .x-qa { display: grid; gap: 6px; padding: 16px 18px; border-radius: var(--r-s); background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); }
+      .x-qa .x-q { font: var(--type-label); color: var(--text-secondary); }
+      .x-qa .x-a { font: var(--type-body); color: var(--text-primary); }
+      .x-status { font: var(--type-small); color: var(--text-secondary); min-height: 1.5em; }
+      button.btn { cursor: pointer; }
+
+      /* Live dot */
+      .x-live { display: inline-flex; align-items: center; gap: 6px; }
+      .x-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fill-system-green); }
+      .x-live, .x-pulse { position: relative; }
+      .x-live::after, .x-pulse::after {
+        content: ""; position: absolute; left: var(--x-ping-left, 0px); top: 50%;
+        width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+        background: var(--fill-system-green); opacity: 0; pointer-events: none;
+      }
+      .chip.x-pulse { --x-ping-left: 8px; }
+      .x-glow { position: relative; }
+      .x-glow::after {
+        content: ""; position: absolute; inset: -1px; border-radius: inherit;
+        border: 1.5px solid var(--fill-system-green); opacity: 0; pointer-events: none;
+      }
+
+      /* Count-up figures keep their width steady */
+      .x-count { font-variant-numeric: tabular-nums; }
+
+      /* Win-probability lift bars */
+      .x-lift { position: relative; display: block; width: 72px; height: 6px; margin-top: 6px; border-radius: var(--r-pill); background: var(--fill-tertiary); overflow: hidden; }
+      tr.is-highlight .x-lift { background: var(--fill-primary-on); }
+      .x-lift > span { position: absolute; top: 0; bottom: 0; transform-origin: left center; }
+      .x-lift__base { left: 0; width: var(--x-from); background: var(--text-tertiary); border-radius: var(--r-pill); }
+      .x-lift__gain { left: var(--x-from); width: var(--x-gain); background: var(--fill-system-green); border-radius: 0 var(--r-pill) var(--r-pill) 0; }
+
+      /* Bid Builder ticks and progress */
+      .x-tick {
+        display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 10px;
+        vertical-align: -3px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-tertiary);
+        color: var(--text-primary-on); font: var(--type-caption); line-height: 1;
+      }
+      .x-tick::after { content: "✓"; opacity: 0; transform: scale(0.4); }
+      .is-ticked .x-tick { background: var(--fill-system-green); box-shadow: none; }
+      .is-ticked .x-tick::after { opacity: 1; transform: none; }
+      .x-progress { display: grid; gap: 6px; }
+      .x-progress[hidden] { display: none; }
+      .x-progress__track { height: 6px; border-radius: var(--r-pill); background: var(--fill-tertiary); overflow: hidden; }
+      .x-progress__fill { height: 100%; width: 100%; background: var(--fill-primary); border-radius: var(--r-pill); transform: scaleX(0); transform-origin: left center; }
+      .x-progress__label { font: var(--type-caption); color: var(--text-secondary); }
+
+      /* 30-60-90 progress line */
+      .x-planline { position: relative; }
+      .x-planline::before {
+        content: ""; position: absolute; left: 3.5px; width: 1px;
+        top: var(--x-line-top, 10px); height: var(--x-line-h, 0px);
+        background: var(--fill-primary); transform-origin: top center; pointer-events: none;
+      }
+      .x-planline .timeline__when::before { position: relative; background: var(--fill-primary-on); }
+      .x-planline > li.is-current .timeline__when::before { background: var(--fill-system-orange); }
+
+      /* Typing caret */
+      .x-a.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--text-primary); animation: x-blink 0.8s steps(1) infinite; }
+
+      /* Funnel arrows */
+      @media (min-width: 761px) {
+        .x-funnel .stat { position: relative; }
+        .x-funnel .stat + .stat::before {
+          content: "→"; position: absolute; left: -12px; top: 50%; width: 24px; height: 24px; margin-top: -12px;
+          display: grid; place-items: center; border-radius: 50%;
+          background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary);
+          font: var(--type-caption); color: var(--text-secondary);
+        }
+      }
+
+      /* ---- Motion: only when the reader allows it ---- */
+      .x-motion .main > .section { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+      .x-motion .main > .section.is-in { opacity: 1; transform: none; }
+
+      .x-motion .x-funnel .stat { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); transition-delay: var(--x-d, 0s); }
+      .x-motion .x-funnel .stat:nth-child(1) { --x-d: 0.15s; }
+      .x-motion .x-funnel .stat:nth-child(2) { --x-d: 0.85s; }
+      .x-motion .x-funnel .stat:nth-child(3) { --x-d: 1.55s; }
+      .x-motion .x-funnel.is-in .stat { opacity: 1; transform: none; }
+      @media (min-width: 761px) {
+        .x-motion .x-funnel .stat + .stat::before { opacity: 0; transform: translateX(-8px) scale(0.6); transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); transition-delay: calc(var(--x-d) - 0.25s); }
+        .x-motion .x-funnel.is-in .stat + .stat::before { opacity: 1; transform: none; }
+      }
+
+      .x-motion .x-rows tbody tr { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+      .x-motion .x-rows.is-in tbody tr { opacity: 1; transform: none; }
+      .x-motion .x-lift > span { transform: scaleX(0); transition: transform 0.7s var(--ease-out); }
+      .x-motion .x-lift__base { transition-delay: calc(var(--i, 0) * 70ms + 0.3s); }
+      .x-motion .x-lift__gain { transition-delay: calc(var(--i, 0) * 70ms + 1s); transition-duration: 0.9s; }
+      .x-motion .x-rows.is-in .x-lift > span { transform: none; }
+
+      .x-motion .x-live::after, .x-motion .x-pulse::after { animation: x-ping 2s var(--ease-out) infinite; }
+      .x-motion .x-glow::after { animation: x-glow 2.8s ease-in-out infinite; }
+
+      .x-motion .x-tick, .x-motion .x-tick::after { transition: background 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), opacity 0.25s var(--ease-out), transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .x-motion .x-progress__fill { transition: transform 0.35s var(--ease-out); }
+      .x-motion .x-status.is-new { animation: x-rise 0.5s var(--ease-out); }
+
+      .x-motion .x-planline::before { transform: scaleY(0); transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s; }
+      .x-motion .x-planline.is-in::before { transform: none; }
+      .x-motion .x-planline > li { opacity: 0; transform: translateX(-10px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+      .x-motion .x-planline .timeline__when::before { transform: translateY(-1px) scale(0); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .x-motion .x-planline > li:nth-child(1), .x-motion .x-planline > li:nth-child(1) .timeline__when::before { transition-delay: 0.2s; }
+      .x-motion .x-planline > li:nth-child(2), .x-motion .x-planline > li:nth-child(2) .timeline__when::before { transition-delay: 0.85s; }
+      .x-motion .x-planline > li:nth-child(3), .x-motion .x-planline > li:nth-child(3) .timeline__when::before { transition-delay: 1.5s; }
+      .x-motion .x-planline.is-in > li { opacity: 1; transform: none; }
+      .x-motion .x-planline.is-in .timeline__when::before { transform: translateY(-1px); }
+
+      @keyframes x-ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(3); opacity: 0; } }
+      @keyframes x-glow { 0%, 100% { opacity: 0; } 50% { opacity: 0.55; } }
+      @keyframes x-blink { 50% { opacity: 0; } }
+      @keyframes x-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    </style>
+    <script>
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("x-motion");
+    </script>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">AI-powered · <span class="x-live">Live GeM data</span></p>
+            <h1>YURAPC Tender Autopilot</h1>
+            <p class="hero__sub">AI that finds, prices and wins government tenders. We don't lose on price. We lose before price.</p>
+            <p class="hero__meta">Sales Manager interview demo · Yuratech Global Pvt Ltd · Real data plus labelled Demo screens</p>
+          </div>
+          <aside class="callout" aria-label="Next step">
+            <p class="callout__head">Next step</p>
+            <p class="callout__lead"><strong>From <span class="x-count">9%</span> to <span class="x-count">15%</span>+ win rate, live in 90 days.</strong> Bid smarter, not more.</p>
+            <a class="btn" href="#opportunity">Start presentation</a>
+          </aside>
+        </section>
+
+        <section class="stats x-funnel" id="funnel" aria-label="Last 12 months on GeM">
+          <div class="stat"><span class="stat__fig">2,187</span><span class="stat__label">Bids, last 12 months</span></div>
+          <div class="stat"><span class="stat__fig">~410</span><span class="stat__label">Reach price round (~19%)</span></div>
+          <div class="stat"><span class="stat__fig">201</span><span class="stat__label">Wins (9% win rate)</span></div>
+        </section>
+
+        <section class="section" id="opportunity" data-nav="Opportunity">
+          <div class="head">
+            <p class="head__eyebrow">01 · The opportunity</p>
+            <h2>We're L1 in half our price rounds, yet win 9% of bids.</h2>
+            <p class="head__sub">On GeM: <span class="pill">YD100 desktop</span> <span class="pill">YA100 all-in-one</span> <span class="pill">YW100 workstation</span> <span class="pill">YT100 tablet</span> <span class="pill">YM100 monitor</span></p>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat__fig">49%</span><span class="stat__label">L1 rate at the financial stage (L1 in 98 of a sample of 200 financial rounds)</span></div>
+            <div class="stat"><span class="stat__fig">49%</span><span class="stat__label">Of price rounds won (201 of ~410)</span></div>
+            <div class="stat"><span class="stat__fig">81%</span><span class="stat__label">Of bids never reach the price round</span></div>
+          </div>
+          <div class="prose">
+            <p><strong>Price isn't the main problem.</strong> Most bids never reach the financial round, and the ones that do are lost in a few segments we can fix.</p>
+          </div>
+          <p class="fineprint">Sources: govttenderhub.com, indiatendersregister.com, checked 16 Dec 2026.</p>
+        </section>
+
+        <section class="section" id="why" data-nav="Why we lose">
+          <div class="head">
+            <p class="head__eyebrow">02 · Why we lose</p>
+            <h2>We lose at the technical gate, and on all-in-ones, big bids and Railways.</h2>
+            <p class="head__sub">All-in-ones and bids above ₹15 lakh are the weak spots.</p>
+          </div>
+          <figure class="chart">
+            <figcaption class="chart__cap">L1 rate by segment, 258 categorised rounds<small>L1 in 119 of 258 (46%) · share of rounds where YURAPC was L1, %</small></figcaption>
+            <div class="chart__canvas"><canvas id="segments" role="img" aria-label="Entry and Mid 64%, High End 40%, Indian Railways 34%, All-in-One 3%"></canvas></div>
+          </figure>
+          <script type="application/json" id="segments-data">
+            [
+              {"segment": "Entry & Mid", "l1": 80, "rounds": 125},
+              {"segment": "High End", "l1": 17, "rounds": 42},
+              {"segment": "Indian Railways", "l1": 21, "rounds": 62},
+              {"segment": "All-in-One", "l1": 1, "rounds": 29}
+            ]
+          </script>
+          <div class="table-wrap">
+            <table>
+              <caption>Technical rejection: most bidders never reach price</caption>
+              <thead>
+                <tr><th scope="col">Buyer</th><th scope="col">Date</th><th scope="col">Bidders</th><th scope="col">Qualified</th><th scope="col">Outcome</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">CBDT Trivandrum <small>GEM/2026/B/8322405</small></th><td>3 Dec 2026</td><td class="num">12</td><td class="num">3</td><td>Won at ₹1.1 lakh</td></tr>
+                <tr><th scope="row">Indian Bureau of Mines <small>GEM/2026/B/8313055</small></th><td>2 Dec 2026</td><td class="num">8</td><td class="num">3</td><td>Won at ₹3 lakh</td></tr>
+                <tr><th scope="row">India Govt Mint Mumbai</th><td class="muted">–</td><td class="num">17</td><td class="num">4</td><td>13 disqualified</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="radar" data-nav="Radar">
+          <div class="head">
+            <p class="head__eyebrow">03 · Tender Radar</p>
+            <h2>11 live GeM tenders, each with a bid call and a win chance.</h2>
+            <p class="head__sub">Source govttenderhub.com, checked 16 Dec 2026. Closing times IST.</p>
+          </div>
+          <div class="pair">
+            <section class="stats" aria-label="Expected wins from these 11 tenders">
+              <div class="stat"><span class="stat__fig">≈0.8</span><span class="stat__label">Expected wins today</span></div>
+              <div class="stat"><span class="stat__fig">≈1.4</span><span class="stat__label">Expected wins with Autopilot</span></div>
+            </section>
+            <aside class="callout x-glow" aria-label="In evaluation">
+              <p class="callout__head"><span class="chip chip--solid x-pulse">In evaluation</span></p>
+              <p class="callout__lead"><strong>Indian Air Force, High End Desktop, Varanasi.</strong> In Financial Evaluation since 12 Dec 2026. YURAPC cleared technical, so the High End L1 rate applies: win chance ≈ <span class="x-count">40%</span>.</p>
+              <p class="fineprint">GEM/2026/B/8208477</p>
+            </aside>
+          </div>
+          <div class="table-wrap x-rows" id="radar-table">
+            <table>
+              <thead>
+                <tr><th scope="col">Tender</th><th scope="col">Buyer</th><th scope="col">Closes</th><th scope="col">Call</th><th scope="col">Win today</th><th scope="col">With Autopilot</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Ministry of Ports, Shipping and Waterways</td><td>Sat 19 Dec 2026, 10:00 am</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td></tr>
+                <tr><th scope="row">High End Desktop</th><td>Department of Military Affairs</td><td>Sat 19 Dec 2026, 5:00 pm</td><td>Bid <small>Defence is a top buyer</small></td><td class="num">8%</td><td class="num">14%</td></tr>
+                <tr><th scope="row">Entry &amp; Mid Desktop + Printer + Laptop</th><td>General Administration Dept, Gujarat</td><td>Mon 21 Dec 2026, 2:00 pm</td><td>Bid <small>Desktop part / partner</small></td><td class="num">6%</td><td class="num">11%</td></tr>
+                <tr><th scope="row">Entry &amp; Mid Desktop + Laptop + Printer</th><td>Health &amp; Family Welfare Dept, Kerala</td><td>Mon 21 Dec 2026, 1:00 pm</td><td>Bid <small>Strong Kerala record</small></td><td class="num">6%</td><td class="num">11%</td></tr>
+                <tr><th scope="row">High End Desktop + Printers + Workstation</th><td>DRDO</td><td>Thu 24 Dec 2026, 9:00 pm</td><td>Bid with YW100</td><td class="num">4%</td><td class="num">7%</td></tr>
+                <tr><th scope="row">Entry &amp; Mid Laptop + Desktop</th><td>General Education Dept, Kerala</td><td>Fri 25 Dec 2026, 8:00 pm</td><td class="muted">Review</td><td class="num">6%</td><td class="num">11%</td></tr>
+                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Jhalawar (Central Govt)</td><td>Sat 26 Dec 2026, 4:00 pm</td><td>Bid</td><td class="num">10%</td><td class="num">18%</td></tr>
+                <tr class="is-highlight"><th scope="row">Entry &amp; Mid Desktop <small>Best fit</small><span class="dot x-pulse">Best chance</span></th><td>Shahdol (Central Govt)</td><td>Wed 30 Dec 2026, 6:00 pm</td><td>Bid</td><td class="num">12%</td><td class="num">22%</td></tr>
+                <tr><th scope="row">High End Desktop + Workstation + Laptop</th><td>Dept of Higher Education</td><td>Wed 30 Dec 2026, 3:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td></tr>
+                <tr><th scope="row">High End Desktop <small>64 GB / 16 GB RAM</small></th><td>DRDO</td><td>Thu 31 Dec 2026, 1:00 pm</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td></tr>
+                <tr><th scope="row">Workstation + Laptop + Desktop</th><td>Dept of Higher Education</td><td>Tue 12 Jan 2027, 6:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fineprint">Win probability = chance to reach price round × category L1 rate. Today: 19% × 64% (Entry &amp; Mid) ≈ 12%, 19% × 40% (High End) ≈ 8%. With Autopilot, the AI compliance check lifts price-round reach to 35%: 35% × 64% ≈ 22%, 35% × 40% = 14%. Mixed lots with laptops or printers YURAPC doesn't make are halved.</p>
+        </section>
+
+        <section class="section" id="intel" data-nav="Intelligence">
+          <div class="head">
+            <p class="head__eyebrow">04 · AI Bid Intelligence</p>
+            <h2>Price to win with margin, know who we face, ask why.</h2>
+          </div>
+
+          <div class="x-sub">
+            <h3>Price predictor</h3><span class="chip">Demo</span>
+            <p>Upcoming High End Desktop tender · 40 units · cost ₹52,000 per unit</p>
+          </div>
+          <div class="x-panel">
+            <div class="x-control">
+              <label for="bid">Bid per unit <output id="bid-out" for="bid">₹62,000</output></label>
+              <input class="x-range" type="range" id="bid" min="52000" max="76000" step="500" value="62000" />
+            </div>
+            <div class="stats" aria-live="polite">
+              <div class="stat"><span class="stat__fig" id="p-win">33%</span><span class="stat__label">Win probability</span></div>
+              <div class="stat"><span class="stat__fig" id="p-margin">16.1%</span><span class="stat__label">Margin</span></div>
+              <div class="stat"><span class="stat__fig" id="p-profit">₹1,33,333</span><span class="stat__label">Expected profit (win prob × margin × 40)</span></div>
+            </div>
+          </div>
+          <figure class="chart">
+            <figcaption class="chart__cap">Win probability falls as margin rises<small>Demo: simulated curve. The live model is trained on our own L1 history only. Bid per unit, ₹; values in %.</small></figcaption>
+            <div class="chart__canvas"><canvas id="price" role="img" aria-label="Simulated win probability falls from about 70% at ₹54,000 to 5% at ₹72,000 while margin rises"></canvas></div>
+          </figure>
+          <script type="application/json" id="curve-data">
+            [
+              {"bid": 52000, "win": 80},
+              {"bid": 54000, "win": 70},
+              {"bid": 60000, "win": 40},
+              {"bid": 66000, "win": 20},
+              {"bid": 72000, "win": 5},
+              {"bid": 76000, "win": 2}
+            ]
+          </script>
+
+          <div class="x-sub"><h3>Competitors seen against YURAPC</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Tender</th><th scope="col">Competitors</th><th scope="col">Field</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">SPP Hyderabad <small>GEM/2024/B/5143322</small></th><td>Dugong International, Softronix Digital</td><td>13 bids, 3 qualified</td><td class="num">Won at ₹9,43,086</td></tr>
+                <tr><th scope="row">Govt Mint Mumbai <small>GEM/2025/B/6247228</small></th><td>Ideal Peripheral Systems, Inspire I-Tech Services, Nehsa Tech Solution</td><td>17 bids</td><td class="num">Won at ₹25,90,749</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="x-sub">
+            <h3>AI analyst</h3><span class="chip">Demo</span>
+            <p>Canned answers from our own bid data. Try a sample question.</p>
+          </div>
+          <div class="x-panel">
+            <div class="x-qa" id="qa">
+              <p class="x-q" id="qa-q">Why didn't more bidders clear CBDT?</p>
+              <p class="x-a" id="qa-a" aria-live="polite">Only 3 of 12 cleared technical. Before bidding, check 3-year experience, 30% past performance and OEM documents.</p>
+            </div>
+            <form class="x-ask" id="ask">
+              <label class="fineprint" for="ask-input" style="width:100%">Ask the analyst <span class="chip">Demo</span></label>
+              <input class="x-input" id="ask-input" type="text" placeholder="e.g. Where do we lose L1?" autocomplete="off" />
+              <button class="btn" type="submit">Ask</button>
+            </form>
+            <div class="links">
+              <button class="btn" type="button" data-q="Why didn't more bidders clear CBDT?">Why didn't more bidders clear CBDT?</button>
+              <button class="btn" type="button" data-q="Where do we lose L1?">Where do we lose L1?</button>
+              <button class="btn" type="button" data-q="Which tender should we bid first?">Which tender should we bid first?</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="builder" data-nav="Bid Builder">
+          <div class="head">
+            <p class="head__eyebrow">05 · Auto Bid Builder <span class="chip">Demo</span></p>
+            <h2>Every document checked before we bid, then one-click submit.</h2>
+            <p class="head__sub">Sample High End Desktop tender.</p>
+          </div>
+          <ul class="checklist" id="pack-list">
+            <li><span class="checklist__item">Spec compliance <small>Bid spec vs YW100 datasheet, line by line</small></span><span class="checklist__note">AI check</span></li>
+            <li><span class="checklist__item">OEM authorisation</span><span class="checklist__note">Auto-attached</span></li>
+            <li><span class="checklist__item">Make in India certificate</span><span class="checklist__note">Local content %</span></li>
+            <li><span class="checklist__item">ISO / BIS certificates</span><span class="checklist__note">Expiry checked</span></li>
+            <li><span class="checklist__item">Past orders matched to experience clause <small>3-yr, 30% value</small></span><span class="checklist__note">Matched</span></li>
+            <li><span class="checklist__item">Turnover proof</span><span class="checklist__note">CA certificate</span></li>
+            <li><span class="checklist__item">EMD exemption <small>MSE / OEM</small></span><span class="checklist__note">Claimed</span></li>
+            <li><span class="checklist__item">ATC acceptance <small>Buyer's added terms read by AI</small></span><span class="chip">Flags deviations</span></li>
+          </ul>
+          <div class="x-progress" id="pack-progress" hidden>
+            <div class="x-progress__track"><div class="x-progress__fill" id="pack-fill"></div></div>
+            <p class="x-progress__label" id="pack-label" aria-live="polite">0 of 8 checks</p>
+          </div>
+          <div class="links">
+            <button class="btn" type="button" id="gen-pack">Generate bid pack</button>
+            <button class="btn" type="button" id="approve">Approve &amp; submit</button>
+            <span class="chip">Demo</span>
+          </div>
+          <p class="x-status" id="builder-status" aria-live="polite">Demo only; nothing is sent to GeM.</p>
+          <p class="fineprint">GeM still needs the authorised signatory's OTP / e-sign. Autopilot prepares everything up to that step.</p>
+
+          <div class="x-sub"><h3>Close-date alerts on WhatsApp and email</h3></div>
+          <ol class="timeline">
+            <li><p class="timeline__when">7 days before</p><div class="timeline__what">New match: start the bid pack.</div></li>
+            <li><p class="timeline__when">3 days before</p><div class="timeline__what">Missing documents and price check.</div></li>
+            <li><p class="timeline__when">1 day before</p><div class="timeline__what">Final reminder to approve and e-sign.</div></li>
+          </ol>
+        </section>
+
+        <section class="section" id="plan" data-nav="Plan">
+          <div class="head">
+            <p class="head__eyebrow">06 · Tech stack and 30-60-90 plan</p>
+            <h2>Built on our own data, live in 90 days.</h2>
+          </div>
+          <div class="cards">
+            <div><h3>Read</h3><p>An LLM such as GPT, Claude or Gemini reads tender PDFs and ATC.</p></div>
+            <div><h3>Find</h3><p>Scrapers for GeM, CPPP and state portals.</p></div>
+            <div><h3>Price</h3><p>XGBoost price model trained on L1 history.</p></div>
+            <div><h3>Remember</h3><p>Vector DB of past bids, plus one dashboard.</p></div>
+            <div><h3>Compliance</h3><p>Pricing from our own data only, no bid-sharing with anyone, so it stays CCI compliant.</p></div>
+          </div>
+          <ol class="timeline x-planline" id="plan-line">
+            <li class="is-current">
+              <p class="timeline__when">30 days</p>
+              <div class="timeline__what"><strong>Radar and alerts.</strong> Every matching tender found and scored, with 7/3/1-day alerts.</div>
+            </li>
+            <li>
+              <p class="timeline__when">60 days</p>
+              <div class="timeline__what"><strong>Compliance checker and pricing.</strong> Stop technical rejections; price to L1 with margin.</div>
+            </li>
+            <li>
+              <p class="timeline__when">90 days</p>
+              <div class="timeline__what"><strong>Full pipeline.</strong> Find, price, build and submit in one flow.</div>
+              <p><span class="chip chip--solid">Target <span class="x-count">15%</span> win rate</span></p>
+            </li>
+          </ol>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Interview demo for YURAPC. Items marked Demo are simulated.</p>
+        <span class="creator-badge" aria-label="Built by Dev Thakur">Built by <strong>Dev Thakur</strong></span>
+        <nav aria-label="Back to sections" data-auto></nav>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+    <script src="chart.js"></script>
+    <script src="datalabels.js"></script>
+    <script src="charts.js"></script>
+    <script>
+      (function () {
+        /* ---------- Motion helpers ---------- */
+        var motion = document.documentElement.classList.contains("x-motion");
+        var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+        var raf = window.requestAnimationFrame.bind(window);
+        function tween(dur, step, done) {
+          if (!motion) { step(1, 1); if (done) done(); return function () {}; }
+          var s = null, stop = false;
+          function f(ts) {
+            if (stop) return;
+            if (s === null) s = ts;
+            var t = Math.min(1, (ts - s) / dur);
+            step(ease(t), t);
+            if (t < 1) raf(f); else if (done) done();
+          }
+          raf(f);
+          return function () { stop = true; };
+        }
+        function onView(el, fn, margin) {
+          if (!el) return;
+          if (!motion) { fn(); return; }
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } });
+          }, { threshold: 0, rootMargin: margin || "0px 0px -15% 0px" });
+          io.observe(el);
+        }
+        function parseFig(txt) {
+          var m = txt.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+          if (!m) return null;
+          return { pre: m[1], val: parseFloat(m[2].replace(/,/g, "")), dec: (m[2].split(".")[1] || "").length, comma: m[2].indexOf(",") > -1, suf: m[3], text: txt };
+        }
+        function fmt(f, v) {
+          var s = f.comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(f.dec);
+          return f.pre + s + f.suf;
+        }
+        function countUp(el, dur, from) {
+          var f = el._fig;
+          if (!f) return;
+          from = from || 0;
+          tween(dur || 1400, function (p) { el.textContent = p >= 1 ? f.text : fmt(f, from + (f.val - from) * p); });
+        }
+        function prime(el, from) {
+          el._fig = parseFig(el.textContent.trim());
+          if (motion && el._fig) el.textContent = fmt(el._fig, from || 0);
+        }
+
+        /* Sections fade and rise in */
+        if (motion) {
+          var secIO = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); secIO.unobserve(e.target); } });
+          }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+          document.querySelectorAll(".main > .section").forEach(function (s) { secIO.observe(s); });
+        }
+
+        /* Hero funnel: steps one after another, counting up on load */
+        var funnel = document.getElementById("funnel");
+        var funnelFigs = [].slice.call(funnel.querySelectorAll(".stat__fig"));
+        funnelFigs.forEach(function (el) { prime(el); });
+        raf(function () {
+          raf(function () {
+            funnel.classList.add("is-in");
+            [150, 850, 1550].forEach(function (d, i) {
+              if (funnelFigs[i]) setTimeout(function () { countUp(funnelFigs[i], 1100); }, motion ? d : 0);
+            });
+          });
+        });
+
+        /* Headline figures count up in view */
+        document.querySelectorAll(".stat__fig:not([id]), .x-count").forEach(function (el) {
+          if (funnel.contains(el)) return;
+          prime(el);
+          onView(el, function () { countUp(el, 1300); }, "0px 0px -10% 0px");
+        });
+
+        /* ---------- Segment chart: bars grow, staggered ---------- */
+        var seg = YuraApp.data("segments-data");
+        var segVals = seg.map(function (d) { return Math.round((d.l1 / d.rounds) * 100); });
+        var segCanvas = document.getElementById("segments");
+        var segChart = new Chart(segCanvas, {
+          type: "bar",
+          data: {
+            labels: seg.map(function (d) { return d.segment; }),
+            datasets: [{
+              label: "L1 rate",
+              data: motion ? segVals.map(function () { return 0; }) : segVals.slice(),
+              backgroundColor: seg.map(function (d) { return d.l1 / d.rounds >= 0.5 ? "var(--chart-ink)" : "var(--chart-muted)"; })
+            }]
+          },
+          options: {
+            animation: false,
+            scales: { y: { min: 0, max: 100, ticks: { callback: function (v) { return v + "%"; } } } },
+            plugins: {
+              legend: { display: false },
+              datalabels: Object.assign({}, YuraApp.labels.values, { formatter: function (v) { return Math.round(v) + "%"; } }),
+              tooltip: { callbacks: { label: function (ctx) { var d = seg[ctx.dataIndex]; return d.l1 + " of " + d.rounds + " (" + Math.round(ctx.raw) + "%)"; } } }
+            }
+          }
+        });
+        onView(segCanvas, function () {
+          var each = 900, gap = 200, total = each + gap * (segVals.length - 1);
+          tween(total, function (p, t) {
+            segChart.data.datasets[0].data = segVals.map(function (v, i) {
+              if (t >= 1) return v;
+              var local = Math.max(0, Math.min(1, (t * total - i * gap) / each));
+              return v * ease(local);
+            });
+            segChart.update("none");
+          });
+        });
+
+        var COST = 52000, UNITS = 40;
+        var curve = YuraApp.data("curve-data");
+        function win(b) {
+          for (var i = 0; i < curve.length - 1; i++) {
+            var a = curve[i], c = curve[i + 1];
+            if (b <= c.bid) return a.win + ((b - a.bid) / (c.bid - a.bid)) * (c.win - a.win);
+          }
+          return curve[curve.length - 1].win;
+        }
+        function margin(b) { return ((b - COST) / b) * 100; }
+        var xs = [];
+        for (var b = 52000; b <= 76000; b += 1000) xs.push(b);
+        var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
+        var slider = document.getElementById("bid");
+        var priceReveal = motion ? 0 : 1;
+        var revealPlugin = {
+          id: "xReveal",
+          beforeDatasetsDraw: function (c) {
+            if (priceReveal >= 1) return;
+            var a = c.chartArea;
+            c.ctx.save();
+            c.ctx.beginPath();
+            c.ctx.rect(a.left - 8, 0, (a.right - a.left + 16) * priceReveal, c.height);
+            c.ctx.clip();
+            c.$xClipped = true;
+          },
+          afterDatasetsDraw: function (c) { if (c.$xClipped) { c.ctx.restore(); c.$xClipped = false; } }
+        };
+        var priceCanvas = document.getElementById("price");
+        var priceChart = new Chart(priceCanvas, {
+          plugins: [revealPlugin],
+          type: "line",
+          data: {
+            datasets: [
+              { label: "Win probability", data: xs.map(function (x) { return { x: x, y: win(x) }; }) },
+              { label: "Margin", data: xs.map(function (x) { return { x: x, y: margin(x) }; }) },
+              { type: "scatter", label: "Your bid", data: [{ x: 62000, y: win(62000) }], backgroundColor: "var(--chart-ink)", borderColor: "var(--chart-ink)", pointRadius: 5, pointHoverRadius: 6 }
+            ]
+          },
+          options: {
+            animation: false,
+            scales: {
+              x: { type: "linear", min: 52000, max: 76000, ticks: { stepSize: 4000, callback: function (v) { return "₹" + v / 1000 + "k"; } } },
+              y: { min: 0, max: 100, ticks: { callback: function (v) { return v + "%"; } } }
+            },
+            plugins: {
+              tooltip: { callbacks: { title: function (items) { return inr(items[0].parsed.x) + " per unit"; }, label: function (ctx) { return ctx.dataset.label + ": " + ctx.parsed.y.toFixed(1) + "%"; } } }
+            }
+          }
+        });
+        var pWin = document.getElementById("p-win"), pMargin = document.getElementById("p-margin"), pProfit = document.getElementById("p-profit");
+        var shown = null, stopPrice = function () {};
+        function renderPrice(s) {
+          pWin.textContent = Math.round(s.win) + "%";
+          pMargin.textContent = s.margin.toFixed(1) + "%";
+          pProfit.textContent = inr(s.profit);
+          priceChart.data.datasets[2].data = [{ x: s.x, y: s.win }];
+          priceChart.update("none");
+        }
+        function update() {
+          var b = +slider.value, w = win(b);
+          document.getElementById("bid-out").textContent = inr(b);
+          var target = { x: b, win: w, margin: margin(b), profit: (w / 100) * (b - COST) * UNITS };
+          if (!shown) { shown = target; renderPrice(target); return; }
+          stopPrice();
+          var from = shown;
+          stopPrice = tween(320, function (p) {
+            shown = {};
+            for (var k in target) shown[k] = p >= 1 ? target[k] : from[k] + (target[k] - from[k]) * p;
+            renderPrice(shown);
+          });
+        }
+        slider.addEventListener("input", update);
+        update();
+        onView(priceCanvas, function () {
+          tween(1500, function (p, t) { priceReveal = t >= 1 ? 1 : p; priceChart.draw(); });
+        });
+
+        /* ---------- Tender Radar: rows stagger in, lift bars fill ---------- */
+        var radar = document.getElementById("radar-table"), SCALE = 25, lifts = [];
+        radar.querySelectorAll("tbody tr").forEach(function (tr, i) {
+          tr.style.setProperty("--i", i);
+          var tds = tr.querySelectorAll("td"), cell = tds[4];
+          if (!cell) return;
+          var a = parseFloat(tds[3].textContent), b = parseFloat(cell.textContent);
+          var num = document.createElement("span");
+          num.textContent = cell.textContent.trim();
+          var bar = document.createElement("span");
+          bar.className = "x-lift";
+          bar.setAttribute("aria-hidden", "true");
+          bar.style.setProperty("--x-from", (a / SCALE) * 100 + "%");
+          bar.style.setProperty("--x-gain", ((b - a) / SCALE) * 100 + "%");
+          bar.innerHTML = '<span class="x-lift__base"></span><span class="x-lift__gain"></span>';
+          cell.textContent = "";
+          cell.appendChild(num);
+          cell.appendChild(bar);
+          prime(num, a);
+          lifts.push({ el: num, from: a, i: i });
+        });
+        onView(radar, function () {
+          radar.classList.add("is-in");
+          lifts.forEach(function (l) {
+            setTimeout(function () { countUp(l.el, 900, l.from); }, motion ? l.i * 70 + 1000 : 0);
+          });
+        }, "0px 0px -10% 0px");
+
+        /* ---------- 30-60-90: progress line and milestones ---------- */
+        var plan = document.getElementById("plan-line");
+        function measurePlan() {
+          var w = plan.querySelectorAll(".timeline__when");
+          if (w.length < 2) return;
+          var r0 = plan.getBoundingClientRect(), f = w[0].getBoundingClientRect(), l = w[w.length - 1].getBoundingClientRect();
+          var top = f.top - r0.top + f.height / 2, bot = l.top - r0.top + l.height / 2;
+          plan.style.setProperty("--x-line-top", top + "px");
+          plan.style.setProperty("--x-line-h", Math.max(0, bot - top) + "px");
+        }
+        measurePlan();
+        window.addEventListener("resize", measurePlan);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePlan);
+        onView(plan, function () { measurePlan(); plan.classList.add("is-in"); });
+
+        var answers = [
+          { k: ["cbdt", "clear", "technical", "reject"], a: "Only 3 of 12 cleared technical. Before bidding, check 3-year experience, 30% past performance and OEM documents." },
+          { k: ["l1", "lose", "segment", "weak", "price"], a: "All-in-ones and Railways. We were L1 in 1 of 29 All-in-One rounds (3%) and 21 of 62 Indian Railways rounds (34%), against 80 of 125 (64%) in Entry & Mid." },
+          { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
+          { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripheral Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
+        ];
+        function ask(q) {
+          var t = q.toLowerCase(), hit = null;
+          answers.forEach(function (r) { if (!hit && r.k.some(function (k) { return t.indexOf(k) > -1; })) hit = r.a; });
+          asked = true;
+          document.getElementById("qa-q").textContent = q;
+          typeOut(hit || "Demo: this screen has a few canned answers. Try asking about CBDT, where we lose L1, competitors, or which tender to bid first.");
+        }
+        var qaA = document.getElementById("qa-a"), stopType = function () {}, asked = false;
+        function typeOut(text) {
+          stopType();
+          if (!motion) { qaA.textContent = text; return; }
+          var stop = false, start = null, cps = 75;
+          stopType = function () { stop = true; };
+          qaA.classList.add("is-typing");
+          qaA.setAttribute("aria-busy", "true");
+          qaA.textContent = "";
+          function f(ts) {
+            if (stop) return;
+            if (start === null) start = ts;
+            var n = Math.min(text.length, Math.floor(((ts - start) / 1000) * cps) + 1);
+            qaA.textContent = text.slice(0, n);
+            if (n < text.length) raf(f);
+            else { qaA.classList.remove("is-typing"); qaA.removeAttribute("aria-busy"); }
+          }
+          raf(f);
+        }
+        var firstAnswer = qaA.textContent.trim();
+        if (motion) qaA.textContent = "";
+        onView(document.getElementById("qa"), function () { if (!asked) typeOut(firstAnswer); });
+        document.getElementById("ask").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = document.getElementById("ask-input").value.trim();
+          if (v) ask(v);
+        });
+        document.querySelectorAll("[data-q]").forEach(function (b) {
+          b.addEventListener("click", function () { ask(b.getAttribute("data-q")); });
+        });
+
+        var status = document.getElementById("builder-status"), packed = false, running = false;
+        var genBtn = document.getElementById("gen-pack");
+        var prog = document.getElementById("pack-progress"), fill = document.getElementById("pack-fill"), plabel = document.getElementById("pack-label");
+        var packItems = [].slice.call(document.querySelectorAll("#pack-list > li"));
+        packItems.forEach(function (li) {
+          var it = li.querySelector(".checklist__item"), t = document.createElement("span");
+          t.className = "x-tick";
+          t.setAttribute("aria-hidden", "true");
+          it.insertBefore(t, it.firstChild);
+        });
+        function setStatus(text) {
+          status.classList.remove("is-new");
+          void status.offsetWidth;
+          status.textContent = text;
+          status.classList.add("is-new");
+        }
+        genBtn.addEventListener("click", function () {
+          if (running) return;
+          running = true; packed = false; genBtn.disabled = true;
+          packItems.forEach(function (li) { li.classList.remove("is-ticked"); });
+          prog.hidden = false;
+          fill.style.transform = "scaleX(0)";
+          plabel.textContent = "0 of " + packItems.length + " checks";
+          status.textContent = "";
+          var i = 0;
+          function next() {
+            if (i < packItems.length) {
+              packItems[i].classList.add("is-ticked");
+              i++;
+              fill.style.transform = "scaleX(" + i / packItems.length + ")";
+              plabel.textContent = i + " of " + packItems.length + " checks";
+              if (motion) setTimeout(next, 380); else next();
+            } else {
+              packed = true; running = false; genBtn.disabled = false;
+              setStatus("Demo: bid pack generated. 8 checks run, 1 ATC deviation flagged for review. Nothing is sent to GeM.");
+            }
+          }
+          if (motion) setTimeout(next, 250); else next();
+        });
+        document.getElementById("approve").addEventListener("click", function () {
+          setStatus(packed
+            ? "Demo: approved. Next would be the authorised signatory's OTP / e-sign on GeM. Nothing is sent."
+            : "Demo: generate the bid pack first.");
+        });
+      })();
+    </script>
+  </body>
+</html>
