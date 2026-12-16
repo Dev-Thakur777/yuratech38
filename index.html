@@ -14,6 +14,17 @@
     <link rel="stylesheet" href="hero.css" />
     <link rel="stylesheet" href="charts.css" />
     <style>
+      .x-log { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font: var(--type-small); font-family: "Geist Mono", ui-monospace, monospace; }
+      .x-log li { color: var(--text-secondary); }
+      .x-log__ok { color: var(--fill-system-green, #1a7f37) !important; }
+      .x-log__fail { color: #c0392b !important; }
+      .x-engine input.x-sm { min-width: 0; width: 100%; max-width: 220px; padding: 6px 8px; font-size: 13px; }
+      .btn.x-sm { padding: 4px 10px; font-size: 13px; min-height: 0; }
+      .btn[disabled] { opacity: .35; pointer-events: none; }
+      .x-act { white-space: nowrap; display: flex; gap: 4px; }
+      .x-st { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; background: var(--fill-tertiary, #eee); }
+      .x-st--ready { background: rgba(26,127,55,.14); color: #1a7f37; }
+      .x-st--exhausted { background: rgba(192,57,43,.12); color: #c0392b; }
       .x-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
       .x-sub h3 { font: var(--type-heading); }
       .x-sub p { width: 100%; font: var(--type-small); color: var(--text-secondary); }
@@ -311,8 +322,8 @@
           </div>
 
           <div class="x-sub">
-            <h3>AI analyst</h3><span class="chip">Demo</span>
-            <p>Canned answers from our own bid data. Try a sample question.</p>
+            <h3>AI analyst</h3><span class="chip chip--solid x-pulse">Live · multi-LLM</span>
+            <p>Real answers from free LLMs, grounded in our bid data. If one model runs out of quota or fails, the next one in priority takes over automatically.</p>
           </div>
           <div class="x-panel">
             <div class="x-qa" id="qa">
@@ -320,7 +331,7 @@
               <p class="x-a" id="qa-a" aria-live="polite">Only 3 of 12 cleared technical. Before bidding, check 3-year experience, 30% past performance and OEM documents.</p>
             </div>
             <form class="x-ask" id="ask">
-              <label class="fineprint" for="ask-input" style="width:100%">Ask the analyst <span class="chip">Demo</span></label>
+              <label class="fineprint" for="ask-input" style="width:100%">Ask the analyst anything about our tenders</label>
               <input class="x-input" id="ask-input" type="text" placeholder="e.g. Where do we lose L1?" autocomplete="off" />
               <button class="btn" type="submit">Ask</button>
             </form>
@@ -329,7 +340,28 @@
               <button class="btn" type="button" data-q="Where do we lose L1?">Where do we lose L1?</button>
               <button class="btn" type="button" data-q="Which tender should we bid first?">Which tender should we bid first?</button>
             </div>
+            <p class="fineprint" id="qa-src" aria-live="polite"></p>
+            <ol class="x-log" id="ai-log" aria-label="Routing log"></ol>
           </div>
+
+          <div class="x-sub">
+            <h3>AI engine: priority failover</h3><span class="chip">Free LLMs</span>
+            <p>Each question goes to the highest-priority model that is ready. On quota exhausted (429), bad key, timeout or server error, that model cools down and the next one answers. If every model is down, the offline knowledge base still replies. Keys are saved only in this browser and sent straight to each provider.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="x-engine">
+              <caption>LLM priority chain</caption>
+              <thead><tr><th scope="col">#</th><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">API key</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="ai-chain"></tbody>
+            </table>
+          </div>
+          <div class="links">
+            <button class="btn" type="button" id="ai-exhaust">Simulate: top model exhausted</button>
+            <button class="btn" type="button" id="ai-reset">Reset cooldowns</button>
+            <button class="btn" type="button" id="ai-clear">Clear saved keys</button>
+          </div>
+          <p class="fineprint">Free keys: Gemini (aistudio.google.com/apikey), Groq (console.groq.com/keys), Cerebras (cloud.cerebras.ai), OpenRouter (openrouter.ai/keys), Mistral (console.mistral.ai), Hugging Face (huggingface.co/settings/tokens). Ollama runs on your own PC: start it with OLLAMA_ORIGINS=* ollama serve.</p>
+
         </section>
 
         <section class="section" id="builder" data-nav="Bid Builder">
@@ -396,6 +428,7 @@
                 <tr><th scope="row">Price model</th><td>XGBoost / LightGBM + scikit-learn</td><td>Free, open source</td><td>Predicts L1 price and win chance from our history</td></tr>
                 <tr><th scope="row">Embeddings</th><td>sentence-transformers (BGE / MiniLM)</td><td>Free, open source</td><td>Matches new tenders to our past bids and specs</td></tr>
                 <tr><th scope="row">Memory</th><td>ChromaDB</td><td>Free, open source</td><td>Searchable store of past bids, specs and outcomes</td></tr>
+                <tr><th scope="row">LLM router</th><td>Gemini → Groq → Cerebras → OpenRouter → Mistral → Hugging Face → Ollama</td><td>Free tiers</td><td>Priority failover: when one model's quota runs out, the next answers</td></tr>
                 <tr><th scope="row">Orchestration</th><td>LangChain / LlamaIndex, n8n</td><td>Free, open source</td><td>Chains read, check, price and alert steps</td></tr>
                 <tr><th scope="row">Dashboard</th><td>Streamlit</td><td>Free, open source</td><td>One screen for radar, bid packs and win rate</td></tr>
                 <tr><th scope="row">Analyst chat</th><td>Open WebUI</td><td>Free, open source</td><td>ChatGPT-style "ask why" on our own bid data</td></tr>
@@ -428,6 +461,7 @@
         <nav aria-label="Back to sections" data-auto></nav>
       </footer>
     </div>
+    <script src="ai-router.js"></script>
     <script src="app.js"></script>
     <script src="chart.js"></script>
     <script src="datalabels.js"></script>
@@ -670,13 +704,76 @@
           { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
           { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripheral Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
         ];
+        var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
+        function logLine(cls, txt) { var li = document.createElement("li"); li.className = "x-log__" + cls; li.textContent = txt; aiLog.appendChild(li); }
         function ask(q) {
-          var t = q.toLowerCase(), hit = null;
-          answers.forEach(function (r) { if (!hit && r.k.some(function (k) { return t.indexOf(k) > -1; })) hit = r.a; });
-          asked = true;
+          if (busy) return;
+          asked = true; busy = true;
           document.getElementById("qa-q").textContent = q;
-          typeOut(hit || "Demo: this screen has a few canned answers. Try asking about CBDT, where we lose L1, competitors, or which tender to bid first.");
+          stopType(); qaA.textContent = "Thinking…"; qaSrc.textContent = ""; aiLog.innerHTML = "";
+          if (!window.YuraAI) { busy = false; typeOut("AI engine failed to load."); return; }
+          window.YuraAI.ask(q, function (ev) {
+            if (ev.type === "skip") logLine("skip", "Skipped " + ev.provider + " (" + ev.detail + ")");
+            if (ev.type === "try") logLine("try", "Trying " + ev.provider + " · " + ev.detail + "…");
+            if (ev.type === "fail") logLine("fail", "✗ " + ev.provider + ": " + ev.detail + " → passing to next");
+            if (ev.type === "ok") logLine("ok", "✓ Answered by " + ev.provider);
+            if (ev.type === "offline") logLine("offline", "All models unavailable → offline knowledge base");
+            renderChain();
+          }).then(function (r) {
+            busy = false;
+            typeOut(r.text);
+            qaSrc.textContent = "Answered by " + r.provider + (r.fallbackFrom.length ? " (after " + r.fallbackFrom.join(", ") + " failed)" : "");
+            renderChain();
+          });
         }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function renderChain() {
+          var tb = document.getElementById("ai-chain"); if (!tb || !window.YuraAI) return;
+          var L = window.YuraAI.list();
+          tb.innerHTML = L.map(function (p, i) {
+            var st = window.YuraAI.status(p);
+            return '<tr data-id="' + p.id + '"><td class="num">' + (i + 1) + '</td>' +
+              '<th scope="row">' + esc(p.name) + ' <small>' + esc(p.tier) + '</small></th>' +
+              '<td><input class="x-input x-sm" data-f="model" value="' + esc(p.model) + '" aria-label="' + esc(p.name) + ' model"></td>' +
+              '<td>' + (p.needsKey ? '<input class="x-input x-sm" type="password" data-f="key" placeholder="' + (p.key ? "•••• saved" : "Paste key") + '" aria-label="' + esc(p.name) + ' API key">' : '<label class="fineprint"><input type="checkbox" data-f="on"' + (p.enabled ? " checked" : "") + '> Use local</label>') + '</td>' +
+              '<td><span class="x-st x-st--' + st.code + '">' + esc(st.label) + '</span></td>' +
+              '<td class="x-act"><button class="btn x-sm" data-a="up" aria-label="Move up"' + (i === 0 ? " disabled" : "") + '>↑</button><button class="btn x-sm" data-a="down" aria-label="Move down"' + (i === L.length - 1 ? " disabled" : "") + '>↓</button><button class="btn x-sm" data-a="test">Test</button></td></tr>';
+          }).join("");
+        }
+        (function wireEngine() {
+          var tb = document.getElementById("ai-chain"); if (!tb || !window.YuraAI) return;
+          renderChain();
+          tb.addEventListener("change", function (e) {
+            var tr = e.target.closest("tr"), id = tr && tr.getAttribute("data-id"), f = e.target.getAttribute("data-f");
+            if (!id) return;
+            if (f === "key") window.YuraAI.setKey(id, e.target.value);
+            if (f === "model") window.YuraAI.setModel(id, e.target.value);
+            if (f === "on") window.YuraAI.setEnabled(id, e.target.checked);
+            renderChain();
+          });
+          tb.addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return;
+            var id = b.closest("tr").getAttribute("data-id"), a = b.getAttribute("data-a");
+            if (a === "up") window.YuraAI.move(id, -1);
+            if (a === "down") window.YuraAI.move(id, 1);
+            if (a === "test") {
+              var cell = b.closest("tr").querySelector(".x-st"); cell.textContent = "Testing…";
+              window.YuraAI.test(id).then(function () { cell.textContent = "✓ Working"; cell.className = "x-st x-st--ready"; },
+                function (err) { cell.textContent = "✗ " + (err.status === 429 ? "Quota exhausted" : err.status === 401 || err.status === 403 ? "Key rejected" : err.status === 0 ? "Network / CORS blocked" : err.status === -1 ? "Timed out" : "Error " + err.status); cell.className = "x-st x-st--exhausted"; });
+              return;
+            }
+            renderChain();
+          });
+          document.getElementById("ai-exhaust").addEventListener("click", function () {
+            var top = window.YuraAI.list().filter(function (p) { return window.YuraAI.status(p).code === "ready"; })[0];
+            if (top) { window.YuraAI.exhaust(top.id); qaSrc.textContent = top.name + " marked exhausted. Ask a question to see the next model take over."; }
+            else qaSrc.textContent = "No ready model to exhaust. Add a key first; the offline knowledge base answers meanwhile.";
+            renderChain();
+          });
+          document.getElementById("ai-reset").addEventListener("click", function () { window.YuraAI.resetCooldowns(); renderChain(); });
+          document.getElementById("ai-clear").addEventListener("click", function () { if (confirm("Remove all saved API keys from this browser?")) { window.YuraAI.clearAll(); renderChain(); } });
+          setInterval(renderChain, 30000);
+        })();
         var qaA = document.getElementById("qa-a"), stopType = function () {}, asked = false;
         function typeOut(text) {
           stopType();
