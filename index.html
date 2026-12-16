@@ -381,7 +381,7 @@
             <div><h3>Compliance</h3><p>Pricing from our own data only, no bid-sharing with anyone, so it stays CCI compliant.</p></div>
           </div>
           <div class="x-sub"><h3>Free LLM and AI tools we'd use</h3><p>Open-source or free-tier tools only, so the pilot needs no software licence spend.</p></div>
-          <div class="table-wrap x-rows">
+          <div class="table-wrap x-rows" id="free-tools">
             <table>
               <caption>Free AI toolkit for Tender Autopilot</caption>
               <thead>
@@ -754,5 +754,11 @@
         });
       })();
     </script>
-  </body>
+  <script>
+(function(){var t=document.getElementById("free-tools");if(!t)return;
+t.querySelectorAll("tbody tr").forEach(function(r,i){r.style.setProperty("--i",i);});
+if(!("IntersectionObserver" in window)){t.classList.add("is-in");return;}
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){t.classList.add("is-in");o.disconnect();}});},{rootMargin:"0px 0px -10% 0px"});o.observe(t);})();
+</script>
+</body>
 </html>
