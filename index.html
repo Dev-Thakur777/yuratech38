@@ -371,25 +371,7 @@
             <ol class="x-log" id="ai-log" aria-label="Routing log" hidden></ol>
           </div>
 
-          <div id="ai-admin" hidden>
-          <div class="x-sub">
-            <h3>AI engine: priority failover</h3><span class="chip">Free LLMs</span>
-            <p>Each question goes to the highest-priority model that is ready. On quota exhausted (429), bad key, timeout or server error, that model cools down and the next one answers. If every model is down, the offline knowledge base still replies. Keys are saved only in this browser and sent straight to each provider.</p>
-          </div>
-          <div class="table-wrap">
-            <table class="x-engine">
-              <caption>LLM priority chain</caption>
-              <thead><tr><th scope="col">#</th><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">API key</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
-              <tbody id="ai-chain"></tbody>
-            </table>
-          </div>
-          <div class="links">
-            <button class="btn" type="button" id="ai-exhaust">Simulate: top model exhausted</button>
-            <button class="btn" type="button" id="ai-reset">Reset cooldowns</button>
-            <button class="btn" type="button" id="ai-clear">Clear saved keys</button>
-          </div>
-          <p class="fineprint">Free keys: Gemini (aistudio.google.com/apikey), Groq (console.groq.com/keys), Cerebras (cloud.cerebras.ai), OpenRouter (openrouter.ai/keys), Mistral (console.mistral.ai), Hugging Face (huggingface.co/settings/tokens). Ollama runs on your own PC: start it with OLLAMA_ORIGINS=* ollama serve.</p>
-          </div>
+          <div id="ai-slot"></div>
 
         </section>
 
@@ -708,7 +690,7 @@
           { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
           { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripherals Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
         ];
-        if (/[?&#]admin\b/.test(location.href)) { var ad = document.getElementById("ai-admin"); if (ad) ad.hidden = false; document.getElementById("qa-src").hidden = false; document.getElementById("ai-log").hidden = false; }
+        if (/[?&#]admin\b/.test(location.href) && window.YuraAI && window.YuraAI._p) { document.getElementById("ai-slot").innerHTML = decodeURIComponent(escape(atob(window.YuraAI._p))); document.getElementById("qa-src").hidden = false; document.getElementById("ai-log").hidden = false; }
         var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
         function logLine(cls, txt) { var li = document.createElement("li"); li.className = "x-log__" + cls; li.textContent = txt; aiLog.appendChild(li); }
         function ask(q) {
