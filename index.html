@@ -371,7 +371,7 @@
             <ol class="x-log" id="ai-log" aria-label="Routing log" hidden></ol>
           </div>
 
-          <div id="ai-slot"></div>
+
 
         </section>
 
@@ -690,8 +690,7 @@
           { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
           { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripherals Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
         ];
-        if (/[?&#]admin\b/.test(location.href) && window.YuraAI && window.YuraAI._p) { document.getElementById("ai-slot").innerHTML = decodeURIComponent(escape(atob(window.YuraAI._p))); document.getElementById("qa-src").hidden = false; document.getElementById("ai-log").hidden = false; }
-        var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
+                var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
         function logLine(cls, txt) { var li = document.createElement("li"); li.className = "x-log__" + cls; li.textContent = txt; aiLog.appendChild(li); }
         function ask(q) {
           if (busy) return;
