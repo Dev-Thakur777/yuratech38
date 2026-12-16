@@ -23,6 +23,7 @@
       .btn[disabled] { opacity: .35; pointer-events: none; }
       .x-act { white-space: nowrap; display: flex; gap: 4px; }
       .x-st { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; background: var(--fill-tertiary, #eee); }
+      .x-st--cool { background: rgba(200,140,0,.14); color: #9a6a00; }
       .x-st--ready { background: rgba(26,127,55,.14); color: #1a7f37; }
       .x-st--exhausted { background: rgba(192,57,43,.12); color: #c0392b; }
       .x-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -316,10 +317,36 @@
               </thead>
               <tbody>
                 <tr><th scope="row">SPP Hyderabad <small>GEM/2024/B/5143322</small></th><td>Dugong International, Softronix Digital</td><td>13 bids, 3 qualified</td><td class="num">Won at ₹9,43,086</td></tr>
-                <tr><th scope="row">Govt Mint Mumbai <small>GEM/2025/B/6247228</small></th><td>Ideal Peripheral Systems, Inspire I-Tech Services, Nehsa Tech Solution</td><td>17 bids</td><td class="num">Won at ₹25,90,749</td></tr>
+                <tr><th scope="row">Govt Mint Mumbai <small>GEM/2025/B/6247228</small></th><td>Ideal Peripherals Systems, Inspire I-Tech Services, Nehsa Tech Solution</td><td>17 bids</td><td class="num">Won at ₹25,90,749</td></tr>
               </tbody>
             </table>
           </div>
+
+          <div class="x-sub"><h3>Competitor map</h3><span class="chip">14 rivals</span>
+            <p>Every rival we've met on GeM desktop bids, with where we met them. Dugong is the real threat: also a Make in India own brand, and it beat us at DAE. Disqualification, not price, costs us most: fix compliance first.</p></div>
+          <div class="table-wrap">
+            <table>
+              <caption>GeM desktop competitors</caption>
+              <thead><tr><th scope="col">Competitor</th><th scope="col">Type</th><th scope="col">Seen against YURAPC</th><th scope="col">Threat</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Dugong International</th><td>Make in India OEM</td><td>Won DAE high-end at ₹3.88L vs our ₹4.76L (GEM/2026/B/7237819); lost SPP Hyderabad and Dept of Commerce to us</td><td><span class="x-st x-st--exhausted">High</span></td></tr>
+                <tr><th scope="row">Softronix Digital</th><td>Reseller</td><td>Qualified at SPP Hyderabad, lost to us; very frequent GeM bidder*</td><td><span class="x-st x-st--exhausted">High</span></td></tr>
+                <tr><th scope="row">VOLTRIQ (Addnum Textech, Gupta Bros.)</th><td>Make in India brand via resellers</td><td>Only 2 of 15 to qualify at CRPF Bhojpur (GEM/2026/B/7457878), where YD100 was disqualified</td><td><span class="x-st x-st--exhausted">High</span></td></tr>
+                <tr><th scope="row">Inspire I-Tech Services</th><td>Reseller</td><td>Qualified at Govt Mint Mumbai, SPP Hyderabad* and SBI*</td><td><span class="x-st x-st--cool">Medium-high</span></td></tr>
+                <tr><th scope="row">Ideal Peripherals Systems</th><td>Unknown</td><td>Qualified at Govt Mint Mumbai (59 systems), which we won</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">Nehsa Tech Solution</th><td>Reseller</td><td>Qualified at Govt Mint Mumbai, lost to us; active with Maharashtra buyers*</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">Zenix Computers</th><td>Unknown</td><td>Disqualified at Govt Mint; won SPP Hyderabad 25 desktops at ₹13.25L*</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">Computronics Multivision (CMPL)</th><td>Make in India OEM</td><td>Disqualified alongside us at CRPF Bhojpur</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">CYNIX brand (Arihant and others)</th><td>Make in India brand via resellers</td><td>Arihant L2 at ₹49,360 vs our L1 ₹43,750, School Education*</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">Acer (via resellers)</th><td>Multinational OEM</td><td>Disqualified at CRPF; qualified at Maharashtra Higher Education*</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">HP 280 G9 (via resellers)</th><td>Multinational OEM</td><td>Universal Power Solutions won Bihar Co-op at ₹18.62L*</td><td><span class="x-st x-st--cool">Medium</span></td></tr>
+                <tr><th scope="row">Quantum Infotech</th><td>Unknown</td><td>L3 at ₹3.13L vs our L1 ₹2.8L, Dept of Commerce (GEM/2026/B/7344661)</td><td><span class="x-st x-st--ready">Low-medium</span></td></tr>
+                <tr><th scope="row">Rohra Computer Products</th><td>Unknown</td><td>Disqualified at Govt Mint; qualified at SBI*</td><td><span class="x-st x-st--ready">Low-medium</span></td></tr>
+                <tr><th scope="row">INP and ALGOPLUS brands</th><td>Make in India brands via resellers</td><td>All disqualified at CRPF Bhojpur</td><td><span class="x-st x-st--ready">Low-medium</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fineprint">Sources: SPMCIL award pages (SPP Hyderabad, IGM Mumbai), indiatendersregister.com, biharinfratales.com. * from search listings, to be verified on GeM.</p>
 
           <div class="x-sub">
             <h3>AI analyst</h3><span class="chip chip--solid x-pulse">Live · multi-LLM</span>
@@ -702,7 +729,7 @@
           { k: ["cbdt", "clear", "technical", "reject"], a: "Only 3 of 12 cleared technical. Before bidding, check 3-year experience, 30% past performance and OEM documents." },
           { k: ["l1", "lose", "segment", "weak", "price"], a: "All-in-ones and Railways. We were L1 in 1 of 29 All-in-One rounds (3%) and 21 of 62 Indian Railways rounds (34%), against 80 of 125 (64%) in Entry & Mid." },
           { k: ["bid first", "which tender", "best", "priority", "next"], a: "Shahdol (Central Govt), Entry & Mid Desktop, closing Wed 30 Dec 2026, 6:00 pm. Best fit: 12% win chance today, 22% with Autopilot." },
-          { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripheral Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
+          { k: ["competitor", "who", "face"], a: "At Govt Mint Mumbai we faced Ideal Peripherals Systems, Inspire I-Tech Services and Nehsa Tech Solution among 17 bids, and won at ₹25,90,749." }
         ];
         var qaSrc = document.getElementById("qa-src"), aiLog = document.getElementById("ai-log"), busy = false;
         function logLine(cls, txt) { var li = document.createElement("li"); li.className = "x-log__" + cls; li.textContent = txt; aiLog.appendChild(li); }
