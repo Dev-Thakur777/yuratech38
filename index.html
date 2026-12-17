@@ -189,6 +189,13 @@
             <h2>We're L1 in half our price rounds, yet win 9% of bids.</h2>
             <p class="head__sub">On GeM: <span class="pill">YD100 desktop</span> <span class="pill">YA100 all-in-one</span> <span class="pill">YW100 workstation</span> <span class="pill">YT100 tablet</span> <span class="pill">YM100 monitor</span></p>
           </div>
+          <div class="x-sub"><h3>Recent wins</h3><span class="chip chip--solid">Won on GeM</span></div>
+          <div class="x-strip" id="wins-strip" aria-label="Recent wins" tabindex="0">
+            <div class="x-win"><p class="x-win__when">10 Dec 2026</p><p class="x-win__who">Indian Army</p><p class="x-win__fig">₹53,900</p><p class="x-win__meta">Won against 8 bidders</p></div>
+            <div class="x-win"><p class="x-win__when">Aug 2025 · GEM/2025/B/6247228</p><p class="x-win__who">Govt Mint (IGM) Mumbai</p><p class="x-win__fig">₹25,90,749</p><p class="x-win__meta">59 systems</p></div>
+            <div class="x-win"><p class="x-win__when">Nov 2024 · GEM/2024/B/5143322</p><p class="x-win__who">SPP Hyderabad</p><p class="x-win__fig">₹9,43,086</p><p class="x-win__meta">20 desktops</p></div>
+            <div class="x-win"><p class="x-win__when">Apr 2026 · GEM/2026/B/7344661</p><p class="x-win__who">Dept of Commerce</p><p class="x-win__fig">L1 at ₹2.8L</p><p class="x-win__meta">Against 30+ bidders</p></div>
+          </div>
           <div class="stats">
             <div class="stat"><span class="stat__fig">49%</span><span class="stat__label">L1 rate at the financial stage (L1 in 98 of a sample of 200 financial rounds)</span></div>
             <div class="stat"><span class="stat__fig">49%</span><span class="stat__label">Of price rounds won (201 of ~410)</span></div>
@@ -196,6 +203,32 @@
           </div>
           <div class="prose">
             <p><strong>Price isn't the main problem.</strong> Most bids never reach the financial round, and the ones that do are lost in a few segments we can fix.</p>
+          </div>
+          <div class="x-sub">
+            <h3>What a better win rate is worth</h3><span class="chip">Demo</span>
+            <p>Today: 201 wins from 2,187 bids (9%). Move the target win rate; order value is an assumption, so set your own.</p>
+          </div>
+          <div class="x-panel" id="roi">
+            <div class="x-control">
+              <label for="roi-rate">Target win rate <output id="roi-rate-out" for="roi-rate">15%</output></label>
+              <input class="x-range" type="range" id="roi-rate" min="9" max="25" step="1" value="15" />
+              <span class="fineprint">9% is today; 25% is the stretch.</span>
+            </div>
+            <div class="x-control">
+              <label for="roi-bids">Bids a year <output id="roi-bids-out" for="roi-bids">2,187</output></label>
+              <input class="x-range" type="range" id="roi-bids" min="500" max="4000" step="1" value="2187" />
+            </div>
+            <div class="x-control">
+              <label for="roi-aov">Average order value <span class="chip">Demo assumption</span> <output id="roi-aov-out" for="roi-aov">₹5,00,000</output></label>
+              <input class="x-range" type="range" id="roi-aov" min="50000" max="5000000" step="10000" value="500000" />
+              <div class="x-ask"><label class="fineprint" for="roi-aov-num" style="width:100%">Or type an exact value in ₹</label><input class="x-input" type="number" id="roi-aov-num" min="1000" step="1000" value="500000" inputmode="numeric" /></div>
+            </div>
+            <div class="stats" aria-live="polite">
+              <div class="stat"><span class="stat__fig" id="roi-today">201</span><span class="stat__label">Wins a year today (9%)</span></div>
+              <div class="stat"><span class="stat__fig" id="roi-target">328</span><span class="stat__label" id="roi-target-label">Wins a year at 15%</span></div>
+              <div class="stat"><span class="stat__fig" id="roi-extra">+127</span><span class="stat__label">Extra orders a year</span></div>
+              <div class="stat"><span class="stat__fig" id="roi-rev">₹6.35 crore</span><span class="stat__label">Extra revenue a year</span></div>
+            </div>
           </div>
           <p class="fineprint">Sources: govttenderhub.com, indiatendersregister.com, checked 16 Dec 2026.</p>
         </section>
@@ -253,29 +286,80 @@
           <div class="table-wrap x-rows" id="radar-table">
             <table>
               <thead>
-                <tr><th scope="col">Tender</th><th scope="col">Buyer</th><th scope="col">Closes</th><th scope="col">Call</th><th scope="col">Win today</th><th scope="col">With Autopilot</th></tr>
+                <tr><th scope="col">Tender</th><th scope="col">Buyer</th><th scope="col">Closes</th><th scope="col">Call</th><th scope="col">Win today</th><th scope="col">With Autopilot</th><th scope="col">Alert</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Ministry of Ports, Shipping and Waterways</td><td>Sat 19 Dec 2026, 10:00 am</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td></tr>
-                <tr><th scope="row">High End Desktop</th><td>Department of Military Affairs</td><td>Sat 19 Dec 2026, 5:00 pm</td><td>Bid <small>Defence is a top buyer</small></td><td class="num">8%</td><td class="num">14%</td></tr>
-                <tr><th scope="row">Entry &amp; Mid Desktop + Printer + Laptop</th><td>General Administration Dept, Gujarat</td><td>Mon 21 Dec 2026, 2:00 pm</td><td>Bid <small>Desktop part / partner</small></td><td class="num">6%</td><td class="num">11%</td></tr>
-                <tr><th scope="row">Entry &amp; Mid Desktop + Laptop + Printer</th><td>Health &amp; Family Welfare Dept, Kerala</td><td>Mon 21 Dec 2026, 1:00 pm</td><td>Bid <small>Strong Kerala record</small></td><td class="num">6%</td><td class="num">11%</td></tr>
-                <tr><th scope="row">High End Desktop + Printers + Workstation</th><td>DRDO</td><td>Thu 24 Dec 2026, 9:00 pm</td><td>Bid with YW100</td><td class="num">4%</td><td class="num">7%</td></tr>
-                <tr><th scope="row">Entry &amp; Mid Laptop + Desktop</th><td>General Education Dept, Kerala</td><td>Fri 25 Dec 2026, 8:00 pm</td><td class="muted">Review</td><td class="num">6%</td><td class="num">11%</td></tr>
-                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Jhalawar (Central Govt)</td><td>Sat 26 Dec 2026, 4:00 pm</td><td>Bid</td><td class="num">10%</td><td class="num">18%</td></tr>
-                <tr class="is-highlight"><th scope="row">Entry &amp; Mid Desktop <small>Best fit</small><span class="dot x-pulse">Best chance</span></th><td>Shahdol (Central Govt)</td><td>Wed 30 Dec 2026, 6:00 pm</td><td>Bid</td><td class="num">12%</td><td class="num">22%</td></tr>
-                <tr><th scope="row">High End Desktop + Workstation + Laptop</th><td>Dept of Higher Education</td><td>Wed 30 Dec 2026, 3:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td></tr>
-                <tr><th scope="row">High End Desktop <small>64 GB / 16 GB RAM</small></th><td>DRDO</td><td>Thu 31 Dec 2026, 1:00 pm</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td></tr>
-                <tr><th scope="row">Workstation + Laptop + Desktop</th><td>Dept of Higher Education</td><td>Tue 12 Jan 2027, 6:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td></tr>
+                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Ministry of Ports, Shipping and Waterways</td><td>Sat 19 Dec 2026, 10:00 am</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="0" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">High End Desktop</th><td>Department of Military Affairs</td><td>Sat 19 Dec 2026, 5:00 pm</td><td>Bid <small>Defence is a top buyer</small></td><td class="num">8%</td><td class="num">14%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="1" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">Entry &amp; Mid Desktop + Printer + Laptop</th><td>General Administration Dept, Gujarat</td><td>Mon 21 Dec 2026, 2:00 pm</td><td>Bid <small>Desktop part / partner</small></td><td class="num">6%</td><td class="num">11%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="2" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">Entry &amp; Mid Desktop + Laptop + Printer</th><td>Health &amp; Family Welfare Dept, Kerala</td><td>Mon 21 Dec 2026, 1:00 pm</td><td>Bid <small>Strong Kerala record</small></td><td class="num">6%</td><td class="num">11%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="3" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">High End Desktop + Printers + Workstation</th><td>DRDO</td><td>Thu 24 Dec 2026, 9:00 pm</td><td>Bid with YW100</td><td class="num">4%</td><td class="num">7%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="4" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">Entry &amp; Mid Laptop + Desktop</th><td>General Education Dept, Kerala</td><td>Fri 25 Dec 2026, 8:00 pm</td><td class="muted">Review</td><td class="num">6%</td><td class="num">11%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="5" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">High End + Entry &amp; Mid Desktop</th><td>Jhalawar (Central Govt)</td><td>Sat 26 Dec 2026, 4:00 pm</td><td>Bid</td><td class="num">10%</td><td class="num">18%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="6" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr class="is-highlight"><th scope="row">Entry &amp; Mid Desktop <small>Best fit</small><span class="dot x-pulse">Best chance</span></th><td>Shahdol (Central Govt)</td><td>Wed 30 Dec 2026, 6:00 pm</td><td>Bid</td><td class="num">12%</td><td class="num">22%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="7" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">High End Desktop + Workstation + Laptop</th><td>Dept of Higher Education</td><td>Wed 30 Dec 2026, 3:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="8" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">High End Desktop <small>64 GB / 16 GB RAM</small></th><td>DRDO</td><td>Thu 31 Dec 2026, 1:00 pm</td><td>Bid</td><td class="num">8%</td><td class="num">14%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="9" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
+                <tr><th scope="row">Workstation + Laptop + Desktop</th><td>Dept of Higher Education</td><td>Tue 12 Jan 2027, 6:00 pm</td><td class="muted">Review</td><td class="num">4%</td><td class="num">7%</td><td><button class="btn x-sm x-alert-btn" type="button" data-ics="10" aria-label="Add closing date to calendar">＋ Calendar</button></td></tr>
               </tbody>
             </table>
           </div>
+          <div class="links">
+            <button class="btn" type="button" id="ics-all">Add all 11 to calendar</button>
+            <span class="fineprint">Calendar files with reminders 7, 3 and 1 day before each close (IST).</span>
+          </div>
+          <p class="x-status" id="ics-status" aria-live="polite"></p>
           <p class="fineprint">Win probability = chance to reach price round × category L1 rate. Today: 19% × 64% (Entry &amp; Mid) ≈ 12%, 19% × 40% (High End) ≈ 8%. With Autopilot, the AI compliance check lifts price-round reach to 35%: 35% × 64% ≈ 22%, 35% × 40% = 14%. Mixed lots with laptops or printers YURAPC doesn't make are halved.</p>
+        </section>
+
+        <section class="section" id="compliance" data-nav="Compliance">
+          <div class="head">
+            <p class="head__eyebrow">04 · Compliance check</p>
+            <h2>Technical rejections, not price, cost us most bids.</h2>
+            <p class="head__sub">Only ~19% of our 2,187 bids reached the price round. Paste a tender's ATC and catch the disqualifiers before we bid.</p>
+          </div>
+          <div class="x-panel">
+            <div class="x-control">
+              <label for="cc-text">Tender ATC or bid text</label>
+              <textarea class="x-input x-textarea" id="cc-text" rows="7" placeholder="Paste the buyer's ATC, additional terms or bid document text here"></textarea>
+            </div>
+            <div class="x-ask">
+              <label class="fineprint" for="cc-product" style="width:100%">Product we would offer</label>
+              <select class="x-input" id="cc-product">
+                <option value="YD100">YD100 Entry &amp; Mid desktop</option>
+                <option value="YA100">YA100 All-in-One</option>
+                <option value="YW100">YW100 Workstation</option>
+                <option value="YT100">YT100</option>
+                <option value="YM100">YM100</option>
+              </select>
+              <button class="btn" type="button" id="cc-run">Check</button>
+              <button class="btn" type="button" id="cc-sample">Load sample ATC</button>
+            </div>
+            <p class="x-status" id="cc-status" aria-live="polite">Paste text or load the sample, then press Check.</p>
+          </div>
+          <div id="cc-result" hidden>
+            <div class="stats" aria-live="polite">
+              <div class="stat"><span class="stat__fig" id="cc-ready">0 of 12</span><span class="stat__label">Ready</span></div>
+              <div class="stat"><span class="stat__fig" id="cc-amber">0</span><span class="stat__label">To review</span></div>
+              <div class="stat"><span class="stat__fig" id="cc-red">0</span><span class="stat__label">Likely disqualifiers</span></div>
+            </div>
+            <ul class="checklist x-cc" id="cc-list" aria-label="Compliance checklist"></ul>
+          </div>
+          <p class="fineprint">Keyword rules run in your browser; nothing is uploaded or sent. The sample ATC is illustrative. <span class="chip">Demo</span></p>
+        </section>
+
+        <section class="section" id="pipeline" data-nav="Pipeline">
+          <div class="head">
+            <p class="head__eyebrow">05 · Bid pipeline</p>
+            <h2>Every bid from radar to result, on one board.</h2>
+            <p class="head__sub">Radar column is read live from the table above. Results from GeM award records.</p>
+          </div>
+          <div class="x-board" id="pipe-board" aria-label="Bid pipeline board" tabindex="0"></div>
+          <p class="fineprint">Submitted and Technical eval fill from GeM bid status once connected; none are tracked in this demo. Swipe sideways on mobile. Sources: SPMCIL award pages, indiatendersregister.com, govttenderhub.com.</p>
         </section>
 
         <section class="section" id="intel" data-nav="Intelligence">
           <div class="head">
-            <p class="head__eyebrow">04 · AI Bid Intelligence</p>
+            <p class="head__eyebrow">06 · AI Bid Intelligence</p>
             <h2>Price to win with margin, know who we face, ask why.</h2>
           </div>
 
@@ -308,6 +392,49 @@
               {"bid": 76000, "win": 2}
             ]
           </script>
+
+          <div class="x-sub">
+            <h3>Where to sell</h3>
+            <p>Our L1 record by segment, and the buyers on the radar right now.</p>
+          </div>
+          <div class="table-wrap x-rows" id="seg-table">
+            <table>
+              <caption>Segment win record, L1 rounds</caption>
+              <thead><tr><th scope="col">Segment</th><th scope="col">L1 / rounds</th><th scope="col">L1 rate</th><th scope="col">Call</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Entry &amp; Mid</th><td class="num">80 of 125</td><td><span class="x-st x-st--ready">64%</span></td><td>Double down: our strongest segment</td></tr>
+                <tr><th scope="row">High End</th><td class="num">17 of 42</td><td><span class="x-st x-st--cool">40%</span></td><td>Bid, and price sharp: Dugong beat us here</td></tr>
+                <tr><th scope="row">Indian Railways</th><td class="num">21 of 62</td><td><span class="x-st x-st--cool">34%</span></td><td>Weak spot: bid selectively</td></tr>
+                <tr><th scope="row">All-in-One</th><td class="num">1 of 29</td><td><span class="x-st x-st--exhausted">3%</span></td><td>Fix compliance before bidding more</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cards x-buyers">
+            <div>
+              <h3>Defence</h3>
+              <ul><li>Department of Military Affairs</li><li>DRDO <span class="pill">×2</span></li><li>Indian Air Force <span class="pill">In evaluation</span></li></ul>
+              <p class="fineprint">Double down: Defence is a top buyer, and IAF is already in the price round.</p>
+            </div>
+            <div>
+              <h3>Central ministries</h3>
+              <ul><li>Ministry of Ports, Shipping and Waterways</li><li>Dept of Higher Education <span class="pill">×2</span></li></ul>
+              <p class="fineprint">Bid Ports; review the Higher Education lots, which mix in workstations and laptops.</p>
+            </div>
+            <div>
+              <h3>States</h3>
+              <ul><li>General Administration Dept, Gujarat</li><li>Health &amp; Family Welfare, Kerala</li><li>General Education, Kerala</li></ul>
+              <p class="fineprint">Bid the desktop part and partner for laptops and printers; our Kerala record is strong.</p>
+            </div>
+            <div>
+              <h3>District / Central Govt</h3>
+              <ul><li>Jhalawar</li><li>Shahdol</li></ul>
+              <p class="fineprint">Shahdol is our best chance on the radar: Entry &amp; Mid, 12% today, 22% with Autopilot.</p>
+            </div>
+          </div>
+          <aside class="callout" aria-label="Recommendation">
+            <p class="callout__head">Recommendation</p>
+            <p class="callout__lead"><strong>Double down on Entry &amp; Mid and Defence.</strong> Fix All-in-One compliance (3% L1) before we bid more.</p>
+          </aside>
 
           <div class="x-sub"><h3>Competitors seen against YURAPC</h3></div>
           <div class="table-wrap">
@@ -349,6 +476,18 @@
           <p class="fineprint">Sources: SPMCIL award pages (SPP Hyderabad, IGM Mumbai), indiatendersregister.com, biharinfratales.com. * from search listings, to be verified on GeM.</p>
 
           <div class="x-sub">
+            <h3>Head-to-head</h3>
+            <p>Pick a rival to see every tender where we met, the result and the price gap.</p>
+          </div>
+          <div class="x-panel">
+            <div class="x-ask">
+              <label class="fineprint" for="h2h-sel" style="width:100%">Rival</label>
+              <select class="x-input" id="h2h-sel"></select>
+            </div>
+            <div id="h2h-out" aria-live="polite"></div>
+          </div>
+
+          <div class="x-sub">
             <h3>AI analyst</h3><span class="chip chip--solid x-pulse">Live</span>
             <p>Ask anything about our tenders. Answers are grounded in our own bid data.</p>
           </div>
@@ -377,7 +516,7 @@
 
         <section class="section" id="builder" data-nav="Bid Builder">
           <div class="head">
-            <p class="head__eyebrow">05 · Auto Bid Builder <span class="chip">Demo</span></p>
+            <p class="head__eyebrow">07 · Auto Bid Builder <span class="chip">Demo</span></p>
             <h2>Every document checked before we bid, then one-click submit.</h2>
             <p class="head__sub">Sample High End Desktop tender.</p>
           </div>
@@ -413,7 +552,7 @@
 
         <section class="section" id="plan" data-nav="Plan">
           <div class="head">
-            <p class="head__eyebrow">06 · How it works and 30-60-90 plan</p>
+            <p class="head__eyebrow">08 · How it works and 30-60-90 plan</p>
             <h2>Built on our own data, live in 90 days.</h2>
           </div>
           <div class="cards">
@@ -835,6 +974,390 @@
             ? "Demo: approved. Next would be the authorised signatory's OTP / e-sign on GeM. Nothing is sent."
             : "Demo: generate the bid pack first.");
         });
+
+        /* =================== Added features =================== */
+        function escH(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function inrShort(n) {
+          var neg = n < 0; n = Math.abs(n);
+          var s = n >= 1e7 ? "₹" + (n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " crore"
+            : n >= 1e5 ? "₹" + (n / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " lakh"
+            : "₹" + Math.round(n).toLocaleString("en-IN");
+          return (neg ? "−" : "") + s;
+        }
+        function revealIn(el) { onView(el, function () { el.classList.add("is-in"); }, "0px 0px -10% 0px"); }
+        function stagger(el, sel) { el.querySelectorAll(sel).forEach(function (c, i) { c.style.setProperty("--i", i); }); }
+
+        /* ---------- Recent wins: cards rise in, one after another ---------- */
+        var winsStrip = document.getElementById("wins-strip");
+        stagger(winsStrip, ".x-win");
+        revealIn(winsStrip);
+
+        /* ---------- Win-rate ROI calculator ---------- */
+        (function () {
+          var BASE_WINS = 201, BASE_BIDS = 2187;
+          var rate = document.getElementById("roi-rate"), bids = document.getElementById("roi-bids");
+          var aov = document.getElementById("roi-aov"), aovNum = document.getElementById("roi-aov-num");
+          var out = { today: document.getElementById("roi-today"), target: document.getElementById("roi-target"), extra: document.getElementById("roi-extra"), rev: document.getElementById("roi-rev") };
+          var shownR = null, stopR = function () {};
+          function calc() {
+            var r = +rate.value, b = +bids.value, v = Math.max(0, +aovNum.value || 0);
+            var today = Math.round(b * BASE_WINS / BASE_BIDS), target = Math.round(b * r / 100);
+            var extra = Math.max(0, target - today);
+            return { today: today, target: target, extra: extra, rev: extra * v };
+          }
+          function paint(s) {
+            out.today.textContent = Math.round(s.today).toLocaleString("en-IN");
+            out.target.textContent = Math.round(s.target).toLocaleString("en-IN");
+            out.extra.textContent = "+" + Math.round(s.extra).toLocaleString("en-IN");
+            out.rev.textContent = inrShort(s.rev);
+          }
+          function labels() {
+            document.getElementById("roi-rate-out").textContent = rate.value + "%";
+            document.getElementById("roi-bids-out").textContent = (+bids.value).toLocaleString("en-IN");
+            document.getElementById("roi-aov-out").textContent = "₹" + Math.max(0, +aovNum.value || 0).toLocaleString("en-IN");
+            document.getElementById("roi-target-label").textContent = "Wins a year at " + rate.value + "%";
+          }
+          function go(from) {
+            labels();
+            var target = calc();
+            stopR();
+            from = from || shownR || target;
+            stopR = tween(500, function (p) {
+              var s = {};
+              for (var k in target) s[k] = p >= 1 ? target[k] : from[k] + (target[k] - from[k]) * p;
+              shownR = s; paint(s);
+            });
+          }
+          rate.addEventListener("input", function () { go(); });
+          bids.addEventListener("input", function () { go(); });
+          aov.addEventListener("input", function () { aovNum.value = aov.value; go(); });
+          aovNum.addEventListener("input", function () {
+            var v = +aovNum.value || 0;
+            aov.value = Math.min(+aov.max, Math.max(+aov.min, v));
+            go();
+          });
+          labels();
+          var start = calc();
+          shownR = start; paint(start);
+          if (motion) {
+            paint({ today: 0, target: 0, extra: 0, rev: 0 });
+            onView(document.getElementById("roi"), function () { shownR = null; go({ today: 0, target: 0, extra: 0, rev: 0 }); }, "0px 0px -10% 0px");
+          }
+        })();
+
+        /* ---------- Tender Radar: read rows once (used by alerts and pipeline) ---------- */
+        var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+        function parseClose(s) {
+          var m = String(s).match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4}),?\s+(\d{1,2}):(\d{2})\s*([ap])\.?m/i);
+          if (!m) return null;
+          var h = (+m[4]) % 12 + (m[6].toLowerCase() === "p" ? 12 : 0);
+          /* Closing times are IST (UTC+5:30): convert to UTC */
+          return Date.UTC(+m[3], MON[m[2].toLowerCase()], +m[1], h, +m[5]) - 330 * 60000;
+        }
+        var radarRows = [].slice.call(document.querySelectorAll("#radar-table tbody tr")).map(function (tr, i) {
+          var th = tr.querySelector("th").cloneNode(true);
+          th.querySelectorAll("small, .dot").forEach(function (n) { n.remove(); });
+          var tds = tr.querySelectorAll("td");
+          return { i: i, tender: th.textContent.replace(/\s+/g, " ").trim(), buyer: tds[0].textContent.trim(), closes: tds[1].textContent.trim(), utc: parseClose(tds[1].textContent) };
+        });
+
+        /* ---------- Close-date alerts: .ics downloads ---------- */
+        function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+        function icsStamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+        function fold(line) {
+          var outL = [], first = true;
+          while (line.length > 60) { outL.push((first ? "" : " ") + line.slice(0, 60)); line = line.slice(60); first = false; }
+          outL.push((first ? "" : " ") + line);
+          return outL.join("\r\n");
+        }
+        function vevent(r, now) {
+          var title = "Bid closes: " + r.tender + " – " + r.buyer;
+          var L = ["BEGIN:VEVENT",
+            "UID:yurapc-radar-" + r.i + "-" + r.utc + "@yuratech38",
+            "DTSTAMP:" + icsStamp(now),
+            "DTSTART:" + icsStamp(r.utc),
+            "DTEND:" + icsStamp(r.utc + 30 * 60000),
+            "SUMMARY:" + icsEsc(title),
+            "DESCRIPTION:" + icsEsc("GeM bid closes " + r.closes + " IST. Buyer: " + r.buyer + ". From YURAPC Tender Radar."),
+            "LOCATION:" + icsEsc("GeM (gem.gov.in)")];
+          [["P7D", "7 days"], ["P3D", "3 days"], ["P1D", "1 day"]].forEach(function (a) {
+            L.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(title + " (in " + a[1] + ")"), "TRIGGER:-" + a[0], "END:VALARM");
+          });
+          L.push("END:VEVENT");
+          return L.map(fold).join("\r\n");
+        }
+        function icsFile(rows) {
+          var now = Date.now();
+          return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//YURAPC//Tender Radar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+            rows.map(function (r) { return vevent(r, now); }).join("\r\n"), "END:VCALENDAR", ""].join("\r\n");
+        }
+        function saveFile(name, text) {
+          var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob), a = document.createElement("a");
+          a.href = url; a.download = name; a.style.display = "none";
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+        }
+        function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); }
+        var icsStatus = document.getElementById("ics-status");
+        document.querySelectorAll("[data-ics]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var r = radarRows[+b.getAttribute("data-ics")];
+            if (!r || r.utc == null) { icsStatus.textContent = "Couldn't read that closing date."; return; }
+            saveFile("bid-closes-" + slug(r.buyer) + ".ics", icsFile([r]));
+            b.textContent = "✓ Added";
+            icsStatus.textContent = "Calendar file for " + r.buyer + " downloaded, with reminders 7, 3 and 1 day before " + r.closes + " IST.";
+          });
+        });
+        var icsAll = document.getElementById("ics-all");
+        var datedRows = radarRows.filter(function (r) { return r.utc != null; });
+        icsAll.textContent = "Add all " + datedRows.length + " to calendar";
+        icsAll.addEventListener("click", function () {
+          saveFile("yurapc-radar-close-dates.ics", icsFile(datedRows));
+          icsStatus.textContent = datedRows.length + " closing dates downloaded in one calendar file, each with 7, 3 and 1-day reminders.";
+        });
+
+        /* ---------- Compliance check ---------- */
+        (function () {
+          var SAMPLE = "Additional Terms & Conditions (ATC)\n" +
+            "1. Bidder/OEM must be a Class-I local supplier under the Make in India (MII) order, with minimum 50% local content. Self-certificate to be uploaded with the bid.\n" +
+            "2. Bidder shall upload the OEM authorisation certificate (MAF) specific to this bid number.\n" +
+            "3. Offered model must be registered with BIS under CRS (IS 13252) and the certificate shall be uploaded.\n" +
+            "4. Average annual turnover of the bidder in the last 3 financial years shall be at least Rs. 1.5 crore; OEM turnover shall be at least Rs. 50 crore.\n" +
+            "5. Past performance: the bidder must have supplied similar items of at least 30% of the bid quantity in any one of the last 3 years to Central/State Government organisations. Copies of supply orders to be uploaded.\n" +
+            "6. Comprehensive on-site warranty of 5 years from the date of installation.\n" +
+            "7. EMD of Rs. 2,00,000 and ePBG of 5% of contract value for the warranty period. MSE and startup bidders are exempted from EMD as per GeM GTC.\n" +
+            "8. Configuration: Intel Core i7, 13th Gen or higher, 16 GB DDR5 RAM, 512 GB NVMe SSD, Windows 11 Pro, 23.8 inch monitor.\n" +
+            "9. OEM must hold ISO 9001 and ISO 14001; the product should be EPEAT Gold / Energy Star compliant.\n" +
+            "10. Bidder/OEM must have an authorised service centre in the state of Uttar Pradesh; complaints to be attended within 48 hours.\n" +
+            "11. Delivery within 30 days from the date of contract; installation within 7 days of delivery.";
+          var ta = document.getElementById("cc-text"), sel = document.getElementById("cc-product");
+          var list = document.getElementById("cc-list"), res = document.getElementById("cc-result"), st = document.getElementById("cc-status");
+          var WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
+          function num(s) { s = String(s).toLowerCase(); return WORDN[s] || parseFloat(s.replace(/,/g, "")); }
+          function money(t) {
+            var re = /(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr\b|lakhs?|lacs?)?|([\d,]+(?:\.\d+)?)\s*(crores?|cr\b|lakhs?|lacs?)/gi, m, outM = [];
+            while ((m = re.exec(t))) {
+              var n = m[1] || m[3], u = (m[2] || m[4] || "").toLowerCase();
+              var unit = /^cr/.test(u) ? " crore" : /^la/.test(u) ? " lakh" : "";
+              outM.push("₹" + n.replace(/,$/, "") + unit);
+            }
+            return outM;
+          }
+          function sentences(t) {
+            return t.replace(/\b(Rs|No|approx|min|max|Sr)\./gi, "$1").split(/\n+|;\s*|\.\s+(?=[A-Z0-9(₹])/);
+          }
+          function grab(t, re) { return sentences(t).filter(function (s) { return re.test(s); }).join(" · "); }
+          function rules(T, prod) {
+            var R = [];
+            function add(name, found, s, detail, action) { R.push({ name: name, found: found, s: s, detail: detail, action: action }); }
+            var m, txt;
+
+            /* 1. Make in India */
+            txt = grab(T, /make\s*in\s*india|\bMII\b|local\s*content|class[\s-]*i\b/i);
+            if (txt) {
+              m = txt.match(/(\d{1,3})\s*%/);
+              var pct = m ? +m[1] : null;
+              if (pct && pct > 50) add("Make in India / local content", true, "a", "Asks " + pct + "% local content", "Above Class-I's 50%: confirm our local content % for " + prod + " before bidding");
+              else add("Make in India / local content", true, "g", pct ? "Asks " + pct + "% local content (Class-I ≥50%)" : "MII clause found", "Upload MII certificate (Class-I, local content ≥50%)");
+            } else add("Make in India / local content", false, "g", "Not found in text", "Still upload the MII Class-I certificate to claim purchase preference");
+
+            /* 2. OEM authorisation */
+            if (/OEM\s*authori[sz]ation|manufacturer'?s?\s*authori[sz]ation|\bMAF\b|authori[sz]ation\s*(?:certificate|letter)\s*from\s*(?:the\s*)?OEM/i.test(T))
+              add("OEM authorisation certificate", true, "g", "Required", "Upload the OEM authorisation certificate for this bid number");
+            else add("OEM authorisation certificate", false, "a", "Not found in text", "Check the bid document; attach OEM authorisation anyway");
+
+            /* 3. BIS / CRS */
+            if (/\bBIS\b|\bCRS\b|IS\s*13252|bureau\s*of\s*indian\s*standards/i.test(T))
+              add("BIS / CRS certification", true, "g", "Required", "Upload the BIS CRS registration for " + prod);
+            else add("BIS / CRS certification", false, "a", "Not found in text", "Confirm whether the buyer needs the CRS registration");
+
+            /* 4. Turnover */
+            txt = grab(T, /turnover/i);
+            if (txt) {
+              var figs = money(txt);
+              add("OEM / bidder turnover", true, "a", figs.length ? "Asks " + figs.join(", ") : "Turnover clause found", figs.length ? "Check CA turnover certificate meets " + figs.join(" and ") : "Upload CA-certified turnover for the last 3 years");
+            } else add("OEM / bidder turnover", false, "g", "No turnover bar found", "Nothing extra needed");
+
+            /* 5. Past experience */
+            txt = grab(T, /past\s*(?:performance|experience)|similar\s*(?:items|supply|supplies|orders|work|nature)|supply\s*orders?|experience\s*of/i);
+            if (txt) {
+              var yrs = txt.match(/(\d+|three|five)\s*(?:financial\s*)?years?/i), pc = txt.match(/(\d{1,3})\s*%/);
+              var bits = []; if (yrs) bits.push(num(yrs[1]) + " years"); if (pc) bits.push(pc[1] + "%");
+              add("Past experience / similar supply orders", true, "r", bits.length ? "Asks " + bits.join(", ") : "Experience clause found", "Top rejection cause: match past supply orders to the clause and upload copies before bidding");
+            } else add("Past experience / similar supply orders", false, "g", "No experience clause found", "Nothing extra needed");
+
+            /* 6. Warranty */
+            txt = grab(T, /warrant/i);
+            if (txt) {
+              m = txt.match(/(\d+|one|two|three|four|five|six|seven)\s*(?:\(\s*\d+\s*\)\s*)?years?/i);
+              var w = m ? num(m[1]) : null;
+              if (w == null) add("Warranty years", true, "a", "Warranty clause, no years found", "Read the warranty clause in full");
+              else if (w > 3) add("Warranty years", true, "a", w + " years", "Longer than 3 years: price in the extra years of on-site service");
+              else add("Warranty years", true, "g", w + " years", "Upload warranty declaration for " + w + " years");
+            } else add("Warranty years", false, "a", "Not found in text", "Check warranty years in the bid document");
+
+            /* 7. EMD / ePBG */
+            txt = grab(T, /\bEMD\b|earnest\s*money|e-?PBG|performance\s*(?:bank\s*)?(?:guarantee|security)/i);
+            if (txt) {
+              var bitsE = [], em = money(txt), pb = txt.match(/e-?PBG[^%]{0,20}?(\d{1,2}(?:\.\d)?)\s*%/i);
+              if (em.length) bitsE.push("EMD " + em[0]); if (pb) bitsE.push("ePBG " + pb[1] + "%");
+              add("EMD / ePBG", true, "g", bitsE.length ? bitsE.join(" · ") : "EMD / ePBG clause found", "Claim EMD exemption (MSE) or upload EMD; budget the ePBG" + (pb ? " at " + pb[1] + "%" : ""));
+            } else add("EMD / ePBG", false, "g", "Not found in text", "Nothing extra needed");
+
+            /* 8. MSE / startup */
+            txt = grab(T, /\bMSEs?\b|micro\s*(?:and|&)\s*small|start-?ups?|udyam|\bMSME\b/i);
+            if (txt) {
+              if (/(?:no|not)\s+(?:be\s+)?(?:exempt|exemption|eligible|applicable|allowed|available)|exemption[^.]{0,30}not\s+(?:applicable|allowed|available)/i.test(txt))
+                add("MSE / startup exemption", true, "a", "Exemption restricted", "Exemption not allowed here: budget EMD and full experience proof");
+              else add("MSE / startup exemption", true, "g", "Exemption available", "Upload Udyam certificate to claim the MSE exemption");
+            } else add("MSE / startup exemption", false, "g", "Not found in text", "Claim MSE exemption as per GeM GTC if eligible");
+
+            /* 9. Spec: processor, RAM, SSD, OS */
+            var sp = [];
+            m = T.match(/\b(core\s*i[3579]|i[3579]\b|core\s*ultra\s*\d|ryzen\s*\d|xeon)/i); if (m) sp.push(m[1].replace(/\s+/g, " "));
+            m = T.match(/(\d{1,2})\s*(?:th|st|nd|rd)?\s*gen(?:eration)?\b/i); if (m) sp.push(m[1] + "th Gen");
+            m = T.match(/(\d{1,3})\s*GB\s*(?:(?:LP)?DDR\d\s*)?(?:RAM|memory)|RAM[^.,;]{0,20}?(\d{1,3})\s*GB/i); if (m) sp.push((m[1] || m[2]) + " GB RAM");
+            m = T.match(/(\d+(?:\.\d+)?)\s*(GB|TB)\s*(?:(?:NVMe|M\.2|PCIe)\s*)*SSD|SSD[^.,;]{0,20}?(\d+(?:\.\d+)?)\s*(GB|TB)/i); if (m) sp.push((m[1] || m[3]) + " " + (m[2] || m[4]).toUpperCase() + " SSD");
+            m = T.match(/windows\s*1[01](?:\s*pro(?:fessional)?)?|ubuntu|linux|\bBOSS\b|chrome\s*os/i); if (m) sp.push(m[0].replace(/\s+/g, " "));
+            var aio = prod === "YA100" ? " All-in-One: we were L1 in 1 of 29 rounds, so check every line twice." : "";
+            if (sp.length) add("Processor / RAM / SSD / OS", true, "a", sp.join(" · "), "Match each line to the " + prod + " datasheet; any deviation is rejected." + aio);
+            else add("Processor / RAM / SSD / OS", false, "a", "No spec figures found", "Match the full spec sheet to the " + prod + " datasheet." + aio);
+
+            /* 10. ISO / EPEAT / Energy Star */
+            var certs = [], cm, cre = /\bISO\s*\d{4,5}|EPEAT(?:\s*(?:gold|silver|bronze))?|energy\s*star|BEE\s*star|RoHS/gi;
+            while ((cm = cre.exec(T))) { var c = cm[0].replace(/\s+/g, " "); if (certs.indexOf(c) < 0) certs.push(c); }
+            if (certs.length) add("ISO / EPEAT / Energy Star", true, "g", certs.join(", "), "Upload these certificates and check expiry dates");
+            else add("ISO / EPEAT / Energy Star", false, "g", "Not found: not asked", "Nothing extra needed");
+
+            /* 11. Service */
+            txt = grab(T, /service\s*cent(?:re|er)|on-?site\s*(?:service|support|warranty)|within\s*\d+\s*hours|service\s*(?:support|network)/i);
+            if (txt) {
+              var hrs = txt.match(/within\s*(\d+)\s*hours/i);
+              if (/service\s*cent(?:re|er)[^.]{0,60}(?:state|district|city|location)|in\s*the\s*(?:same\s*)?state/i.test(txt))
+                add("On-site service / service centre in state", true, "r", "Service centre in the buyer's state" + (hrs ? ", " + hrs[1] + "-hour response" : ""), "Name an authorised service centre in that state, or sign a local service partner, before bidding");
+              else add("On-site service / service centre in state", true, "g", "On-site support" + (hrs ? ", " + hrs[1] + "-hour response" : ""), "Confirm on-site support and response time in the offer");
+            } else add("On-site service / service centre in state", false, "g", "No local service clause", "Nothing extra needed");
+
+            /* 12. Delivery */
+            m = T.match(/deliver[a-z]*[^.]{0,60}?(\d{1,3})\s*days|(\d{1,3})\s*days[^.]{0,40}deliver/i);
+            if (m) {
+              var d = +(m[1] || m[2]);
+              if (d <= 15) add("Delivery days", true, "a", d + " days", "Tight: confirm stock and dispatch before bidding");
+              else add("Delivery days", true, "g", d + " days", "Commit to " + d + "-day delivery in the offer");
+            } else if (/deliver/i.test(T)) add("Delivery days", true, "a", "Delivery clause, no days found", "Read the delivery clause in full");
+            else add("Delivery days", false, "a", "Not found in text", "Check the delivery period in the bid document");
+            return R;
+          }
+          var LABEL = { g: ["ready", "Ready"], a: ["cool", "Review"], r: ["exhausted", "Disqualifier"] };
+          function run() {
+            var T = ta.value.trim();
+            if (T.length < 30) { st.textContent = "Paste a bit more of the tender text, or load the sample."; res.hidden = true; return; }
+            var prod = sel.value, R = rules(T, prod);
+            var g = R.filter(function (r) { return r.s === "g"; }).length, a = R.filter(function (r) { return r.s === "a"; }).length, rd = R.length - g - a;
+            list.innerHTML = R.map(function (r, i) {
+              return '<li style="--i:' + i + '"><span class="checklist__item">' + escH(r.name) + '<small>' + (r.found ? "Found: " : "") + escH(r.detail) + '</small></span>' +
+                '<span class="x-st x-st--' + LABEL[r.s][0] + '">' + LABEL[r.s][1] + '</span><span class="checklist__note">' + escH(r.action) + '</span></li>';
+            }).join("");
+            res.hidden = false;
+            document.getElementById("cc-ready").textContent = g + " of " + R.length;
+            document.getElementById("cc-amber").textContent = a;
+            document.getElementById("cc-red").textContent = rd;
+            list.classList.remove("is-in"); void list.offsetWidth; list.classList.add("is-in");
+            st.classList.remove("is-new"); void st.offsetWidth;
+            st.textContent = g + " of " + R.length + " ready for " + prod + ". " + (rd ? rd + " likely disqualifier" + (rd > 1 ? "s" : "") + " to fix before bidding." : "No hard disqualifiers found.");
+            st.classList.add("is-new");
+          }
+          document.getElementById("cc-run").addEventListener("click", run);
+          document.getElementById("cc-sample").addEventListener("click", function () { ta.value = SAMPLE; run(); });
+        })();
+
+        /* ---------- Bid pipeline board ---------- */
+        (function () {
+          var board = document.getElementById("pipe-board");
+          var cols = [
+            { k: "radar", t: "Radar", cards: radarRows.map(function (r) { return { h: r.buyer, b: r.tender, s: "Closes " + r.closes }; }) },
+            { k: "sub", t: "Submitted", cards: [] },
+            { k: "tech", t: "Technical eval", cards: [] },
+            { k: "fin", t: "Financial eval", cards: [{ h: "Indian Air Force", b: "High End Desktop, Varanasi", s: "GEM/2026/B/8208477 · since 12 Dec 2026", tag: "~40% win chance" }] },
+            { k: "won", t: "Won", cards: [
+              { h: "Indian Army", b: "₹53,900 · 8 bidders", s: "10 Dec 2026" },
+              { h: "Govt Mint (IGM) Mumbai", b: "59 systems · ₹25,90,749", s: "GEM/2025/B/6247228 · Aug 2025" },
+              { h: "SPP Hyderabad", b: "20 desktops · ₹9,43,086", s: "GEM/2024/B/5143322 · Nov 2024" },
+              { h: "Dept of Commerce", b: "L1 at ₹2.8L", s: "GEM/2026/B/7344661 · Apr 2026" }] },
+            { k: "lost", t: "Lost / Disqualified", cards: [
+              { h: "Dept of Atomic Energy", b: "Lost L2 at ₹4.76L to Dugong ₹3.88L", s: "GEM/2026/B/7237819 · Mar 2026" },
+              { h: "CRPF Bhojpur", b: "126 units · technically disqualified", s: "GEM/2026/B/7457878" }] }
+          ];
+          var n = 0;
+          board.innerHTML = cols.map(function (c, ci) {
+            return '<div class="x-col x-col--' + c.k + '" role="group" aria-label="' + escH(c.t) + ', ' + c.cards.length + '">' +
+              '<p class="x-col__head"><span>' + (ci ? "→ " : "") + escH(c.t) + '</span><span class="x-col__n">' + c.cards.length + '</span></p>' +
+              '<div class="x-col__list">' + (c.cards.length ? c.cards.map(function (d) {
+                return '<div class="x-card" style="--i:' + (n++ % 12) + '"><b>' + escH(d.h) + '</b><span>' + escH(d.b) + '</span><small>' + escH(d.s) + '</small>' + (d.tag ? '<span class="x-st x-st--cool">' + escH(d.tag) + '</span>' : "") + '</div>';
+              }).join("") : '<p class="x-empty">Nothing tracked in this stage yet.</p>') + '</div></div>';
+          }).join("");
+          revealIn(board);
+        })();
+
+        /* ---------- Where to sell: rows stagger in ---------- */
+        var segT = document.getElementById("seg-table");
+        stagger(segT, "tbody tr");
+        revealIn(segT);
+
+        /* ---------- Head-to-head ---------- */
+        (function () {
+          var SPP = { t: "SPP Hyderabad", id: "GEM/2024/B/5143322", r: "W", note: "We won at ₹9,43,086" };
+          var MINT = { t: "Govt Mint Mumbai", id: "GEM/2025/B/6247228", r: "W", note: "We won at ₹25,90,749" };
+          var CRPF_ID = "GEM/2026/B/7457878";
+          var RIVALS = [
+            { n: "Dugong International", tac: "Undercut on High End, where they came in 18% below us at DAE; we beat them on Entry & Mid.", m: [
+              SPP,
+              { t: "Dept of Commerce", id: "GEM/2026/B/7344661", r: "W", note: "We L1 ₹2.8L, Dugong L2 ₹2.92L", us: 280000, them: 292000 },
+              { t: "Dept of Atomic Energy", id: "GEM/2026/B/7237819", r: "L", note: "Dugong L1 ₹3.88L, we L2 ₹4.76L", us: 476000, them: 388000 }] },
+            { n: "Softronix Digital", tac: "Clears technical and bids often: beat them on price, as at SPP Hyderabad.", m: [SPP] },
+            { n: "Ideal Peripherals Systems", tac: "Met on a 59-system lot we won: keep OEM pricing sharp on volume orders.", m: [MINT] },
+            { n: "Inspire I-Tech Services", tac: "Often reaches the price round: expect them there and hold our L1 price.", m: [MINT] },
+            { n: "Nehsa Tech Solution", tac: "Active with Maharashtra buyers: watch Maharashtra volume bids.", m: [MINT] },
+            { n: "Quantum Infotech", tac: "Priced above us at Commerce: hold our price, don't chase lower.", m: [
+              { t: "Dept of Commerce", id: "GEM/2026/B/7344661", r: "W", note: "We L1 ₹2.8L, Quantum L3 ₹3.13L", us: 280000, them: 313000 }] },
+            { n: "Zenix Computers", tac: "Fails technical on big lots: a clean compliance pack wins these.", m: [
+              { t: "Govt Mint Mumbai", id: "GEM/2025/B/6247228", r: "W", note: "Zenix disqualified; we won at ₹25,90,749" }] },
+            { n: "Rohra Computer Products", tac: "Fails technical on big lots: win on compliance.", m: [
+              { t: "Govt Mint Mumbai", id: "GEM/2025/B/6247228", r: "W", note: "Rohra disqualified; we won at ₹25,90,749" }] },
+            { n: "VOLTRIQ (Addnum Textech / Gupta Bros.)", tac: "Cleared CRPF technical where we didn't: run the compliance check on every CRPF bid.", m: [
+              { t: "CRPF Bhojpur", id: CRPF_ID, r: "L", note: "VOLTRIQ qualified; we were disqualified" }] },
+            { n: "Computronics Multivision (CMPL)", tac: "Both fell at CRPF technical: whoever fixes compliance first takes these bids.", m: [
+              { t: "CRPF Bhojpur", id: CRPF_ID, r: "-", note: "Both disqualified" }] },
+            { n: "CYNIX / Arihant", tac: "We were cheaper on Entry & Mid: hold that price.", m: [
+              { t: "Dept of School Education", id: "GEM/2026/B/7741623", r: "W", note: "We L1 ₹43,750, Arihant L2 ₹49,360", us: 43750, them: 49360, listing: true }] }
+          ];
+          var hsel = document.getElementById("h2h-sel"), hout = document.getElementById("h2h-out");
+          hsel.innerHTML = RIVALS.map(function (r, i) { return '<option value="' + i + '">' + escH(r.n) + '</option>'; }).join("");
+          function gap(x) {
+            if (!x.us || !x.them) return "–";
+            return x.us < x.them ? "They were " + ((x.them - x.us) / x.us * 100).toFixed(1) + "% above us"
+              : "We were " + ((x.us - x.them) / x.them * 100).toFixed(1) + "% above them";
+          }
+          var RES = { W: ['ready', 'Won'], L: ['exhausted', 'Lost'], "-": ['cool', 'No result'] };
+          function show() {
+            var r = RIVALS[+hsel.value];
+            var w = r.m.filter(function (x) { return x.r === "W"; }).length, l = r.m.filter(function (x) { return x.r === "L"; }).length, nr = r.m.length - w - l;
+            hout.innerHTML =
+              '<div class="stats"><div class="stat"><span class="stat__fig">' + w + '–' + l + '</span><span class="stat__label">Our record vs ' + escH(r.n) + (nr ? " (" + nr + " no result)" : "") + '</span></div>' +
+              '<div class="stat"><span class="stat__fig">' + r.m.length + '</span><span class="stat__label">Tender' + (r.m.length > 1 ? "s" : "") + ' where we met</span></div></div>' +
+              '<div class="table-wrap"><table><thead><tr><th scope="col">Tender</th><th scope="col">Result</th><th scope="col">What happened</th><th scope="col">Price gap</th></tr></thead><tbody>' +
+              r.m.map(function (x) {
+                return '<tr><th scope="row">' + escH(x.t) + ' <small>' + escH(x.id) + '</small>' + (x.listing ? '<span class="chip">From listing</span>' : '') + '</th>' +
+                  '<td data-label="Result"><span class="x-st x-st--' + RES[x.r][0] + '">' + RES[x.r][1] + '</span></td>' +
+                  '<td data-label="What happened">' + escH(x.note) + '</td><td data-label="Price gap" class="num">' + escH(gap(x)) + '</td></tr>';
+              }).join("") + '</tbody></table></div>' +
+              '<p class="x-qa"><span class="x-q">Tactic</span><span class="x-a">' + escH(r.tac) + '</span></p>';
+            if (motion) { hout.classList.remove("is-new"); void hout.offsetWidth; hout.classList.add("is-new"); }
+          }
+          hsel.addEventListener("change", show);
+          show();
+        })();
       })();
     </script>
   <script>
